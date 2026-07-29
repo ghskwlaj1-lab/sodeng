@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sodeng Jeju — Coming Soon</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #c69c6d;
+            --bg-dark: #0a0a0a;
+            --border-rgba: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            overflow: hidden; /* 스크롤 방지 (풀화면 느낌) */
+        }
+
+        /* --- 상단 헤더 --- */
+         /* --- 네비게이션 --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-rgba);
+        }
+        nav {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: clamp(10px, 2vw, 20px) clamp(15px, 4vw, 40px);
+        }
+        .nav-logo img { 
+            height: clamp(50px, 3vw, 40px); 
+            opacity: 0.9; transition: 0.3s; 
+        }
+         .nav-logo{ 
+         color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+         }
+         .nav-logo-text {
+    color: #fff;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: clamp(10px, 1.5vw, 14px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    
+    /* 여기서 위치 조정 */
+    display: inline-block;
+    transform: translateY(-15px); /* 숫자를 조절하며 원하는 높이를 맞추세요 */
+    opacity: 0.8;
+}
+         .nav--text {
+            color: #fff;
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(10px, 1.5vw, 14px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap; /* 줄바꿈 방지 */
+        }   
+        .h-logo:hover img { opacity: 1; transform: scale(1.05); }
+        .nav-links a {
+            color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+        }
+        .nav-links a:hover { color: var(--gold); opacity: 1; }
+        .nav-links a.active {
+            color: var(--gold);
+            opacity: 1;
+            font-size: clamp(9px, 1.15vw, 13px);
+            font-weight: 700;
+        }
+
+        /* --- 커밍순 메인 섹션 --- */
+        .coming-soon-hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            /* 배경 이미지는 제주의 느낌이 나는 돌담/바다 이미지 사용 */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), 
+                        url('https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg') center/cover;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .location-tag { 
+            color: var(--gold); 
+            letter-spacing: 8px; 
+            font-size: 14px; 
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .coming-soon-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(50px, 10vw, 120px); /* 흰색으로 아주 크게 설정 */
+            color: #ffffff;
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .coming-soon-subtitle {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 20px;
+            color: #fff;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        .line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin-top: 40px;
+        }
+
+        /* --- 푸터 하단 고정 --- */
+        .bottom-info {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+     <header>
+        <nav>
+            <a href="/소댕/index.html" class="nav-logo">
+                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
+                <span class="nav-logo-text">한국식 빈티지 바베큐</span>
+            </a>
+            <div class="nav-links">
+                <a href="/소댕/amoy/index.html">Amoy</a>
+                <a href="/소댕/telok/index.html">Telok</a>
+                <a href="/소댕/jeju/index.html">Jeju</a>
+                <a href="/소댕/events/index.html">Events</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="coming-soon-hero">
+        <span class="location-tag">JEJU</span>
+        
+        <h1 class="coming-soon-title">Coming<br>Soon</h1>
+        
+        <p class="coming-soon-subtitle">2026. THE NEW CHAPTER IN JEJU</p>
+        
+        <div class="line"></div>
+    </section>
+
+    <div class="bottom-info">
+        © 2026 SODENG JEJU — STNT SINGAPORE GROUP.
+    </div>
+
+    <script>
+        (function setActiveNavLink() {
+            const currentPath = window.location.pathname.toLowerCase();
+            const navLinks = document.querySelectorAll(".nav-links a");
+
+            navLinks.forEach((link) => {
+                const href = (link.getAttribute("href") || "").toLowerCase();
+                if (!href) return;
+
+                if (currentPath.includes("/amoy/") && href.includes("/amoy/")) link.classList.add("active");
+                if (currentPath.includes("/telok/") && href.includes("/telok/")) link.classList.add("active");
+                if (currentPath.includes("/jeju/") && href.includes("/jeju/")) link.classList.add("active");
+                if (currentPath.includes("/events/") && href.includes("/events/")) link.classList.add("active");
+            });
+        })();
+    </script>
+
+</body>
+</html>

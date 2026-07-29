@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sodeng Jeju — Coming Soon</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #c69c6d;
+            --bg-dark: #0a0a0a;
+            --bg-content: #111; /* 사진 아래 콘텐츠 영역 배경색 */
+            --border-rgba: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            /* 스크롤 방지 해제: 사진 아래 콘텐츠가 있으므로 스크롤이 필요함 */
+            overflow-y: auto; 
+        }
+
+        /* --- 상단 헤더 (유지) --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-rgba);
+        }
+        nav {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: clamp(10px, 2vw, 20px) clamp(15px, 4vw, 40px);
+        }
+        .nav-logo { 
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff;
+        }
+        .nav-logo img { 
+            height: clamp(30px, 3vw, 40px); 
+            opacity: 0.9; transition: 0.3s; 
+        }
+        .nav-logo-text {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(10px, 1.5vw, 14px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+        .nav-links a {
+            color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; }
+
+        /* --- 커밍순 메인 섹션 수정 --- */
+        .coming-soon-hero {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-height: 100vh; /* 최소 높이를 화면 꽉 차게 */
+            padding-top: 80px; /* 헤더 높이만큼 여백 */
+        }
+
+        /* 1. 상단 이미지 영역 */
+        .hero-image-wrap {
+            width: 100%;
+            height: 60vh; /* 화면 높이의 60%만 차지 */
+            background: 
+                linear-gradient(to bottom, rgba(10,10,10,0.5), rgba(10,10,10,0)), /* 상단 살짝 어둡게 */
+                url('/Sodeng/소댕/jeju/jeju-place/jeju-main.jpeg') center/cover no-repeat;
+            /* 임시 배경색 (이미지 없을 때 대비) */
+            background-color: #222; 
+        }
+
+        /* 2. 하단 콘텐츠 영역 (사진 아래) */
+        .coming-soon-content {
+            flex: 1; /* 남은 높이 전체 차지 */
+            background-color: var(--bg-content); /* 사진과 분리된 느낌을 주는 배경색 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px 100px 20px; /* 위아래 여백 */
+            border-top: 1px solid var(--border-rgba);
+        }
+
+        .location-tag { 
+            color: var(--gold); 
+            letter-spacing: 8px; 
+            font-size: 14px; 
+            margin-bottom: clamp(10px, 2vw, 20px);
+            font-weight: 300;
+            display: block;
+        }
+
+        .coming-soon-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 8vw, 100px); /* 크기 살짝 조정 */
+            color: #ffffff;
+            font-style: italic;
+            line-height: 1.1;
+            margin-bottom: clamp(15px, 3vw, 30px);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .coming-soon-subtitle {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(14px, 1.5vw, 18px);
+            color: #fff;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .line {
+            width: 1px;
+            height: clamp(60px, 10vw, 100px);
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin-top: clamp(30px, 5vw, 50px);
+        }
+
+        /* --- 푸터 (유지하되 위치 조정) --- */
+        .bottom-info {
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            letter-spacing: 2px;
+            padding: 20px 0;
+            background-color: var(--bg-content);
+            border-top: 1px solid var(--border-rgba);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/sodeng/소댕/index.html" class="nav-logo">
+                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
+                <span class="nav-logo-text">한국식 빈티지 바베큐</span>
+            </a>
+            <div class="nav-links">
+                <a href="/sodeng/소댕/amoy/index.html">Amoy</a>
+                <a href="/sodeng/소댕/telok/index.html">Telok</a>
+                <a href="/sodeng/소댕/jeju/index.html" class="active">Jeju</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="coming-soon-hero">
+        <!-- 배경 이미지가 들어가는 영역 (화면 상단) -->
+        <div class="hero-image-wrap"></div>
+
+        <!-- Coming Soon 텍스트가 들어가는 영역 (사진 아래) -->
+        <div class="coming-soon-content">
+            <span class="location-tag">JEJU</span>
+            
+            <h1 class="coming-soon-title">Coming<br>Soon</h1>
+            
+            <p class="coming-soon-subtitle">2026. THE NEW CHAPTER IN JEJU</p>
+            
+            <div class="line"></div>
+        </div>
+    </main>
+
+    <footer class="bottom-info">
+        © 2026 SODENG JEJU — STNT SINGAPORE GROUP.
+    </footer>
+    <script>
+        (function setActiveNavLink() {
+            const currentPath = window.location.pathname.toLowerCase();
+            const navLinks = document.querySelectorAll(".nav-links a");
+
+            navLinks.forEach((link) => {
+                const href = (link.getAttribute("href") || "").toLowerCase();
+                if (!href) return;
+
+                if (currentPath.includes("/amoy/") && href.includes("/amoy/")) link.classList.add("active");
+                if (currentPath.includes("/telok/") && href.includes("/telok/")) link.classList.add("active");
+                if (currentPath.includes("/jeju/") && href.includes("/jeju/")) link.classList.add("active");
+            });
+        })();
+    </script>
+
+</body>
+</html>

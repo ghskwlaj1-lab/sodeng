@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소댕 Sodeng — 한국식 빈티지 바비큐</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --gold: #c69c6d;
+            --gold-gradient: linear-gradient(135deg, #c69c6d 0%, #ecd0a9 50%, #c69c6d 100%);
+            --bg-dark: #0a0a0a;
+            --bg-surface: #121212;
+            --bg-gray: #181818;
+            --text-muted: #888888;
+            --border-rgba: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            line-height: 1.7;
+            overflow-x: hidden;
+            word-break: keep-all;
+        }
+
+        /* --- 네비게이션 --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-rgba);
+        }
+        nav {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: clamp(10px, 2vw, 20px) clamp(15px, 4vw, 40px);
+        }
+        .nav-logo img { 
+            height: clamp(50px, 3vw, 40px); 
+            opacity: 0.9; transition: 0.3s; 
+        }
+         .nav-logo{ 
+         color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+         }
+         .nav-logo-text {
+    color: #fff;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: clamp(10px, 1.5vw, 14px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    
+    /* 여기서 위치 조정 */
+    display: inline-block;
+    transform: translateY(-15px); /* 숫자를 조절하며 원하는 높이를 맞추세요 */
+    opacity: 0.8;
+}
+         .nav--text {
+            color: #fff;
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(10px, 1.5vw, 14px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap; /* 줄바꿈 방지 */
+        }   
+        .h-logo:hover img { opacity: 1; transform: scale(1.05); }
+        .nav-links a {
+            color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+        }
+        .nav-links a:hover { color: var(--gold); opacity: 1; }
+
+        /* --- 히어로 섹션 --- */
+        .hero {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+        .hero-video-container {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            z-index: -1;
+        }
+        .hero-video-container video {
+            width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4);
+        }
+        .hero-fallback {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg') center/cover;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.4) 100%),
+                        linear-gradient(to bottom, transparent 70%, var(--bg-dark) 100%);
+        }
+        .hero-content { position: relative; z-index: 10; text-align: center; }
+        .hero-logo { 
+            width: clamp(140px, 15vw, 220px); 
+            margin-bottom: clamp(15px, 2vw, 30px); 
+            filter: drop-shadow(0 0 30px rgba(198, 156, 109, 0.3)); 
+        }
+        .hero-subtitle { 
+            font-size: clamp(10px, 1.2vw, 14px); 
+            letter-spacing: 8px; color: var(--gold); 
+            display: block; font-weight: 300; margin-top: 10px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 섹션 공통 스타일 --- */
+        section { 
+            padding: clamp(60px, 8vw, 160px) clamp(10px, 2vw, 20px); 
+            max-width: 1200px; margin: 0 auto; 
+        }
+        .label { 
+            color: var(--gold); 
+            font-size: clamp(8px, 1vw, 11px); 
+            letter-spacing: 5px; margin-bottom: clamp(10px, 1.5vw, 25px); 
+            display: block; font-weight: 600; 
+        }
+        h2 { 
+            font-family: 'Nanum Myeongjo', serif; 
+            font-size: clamp(16px, 3.5vw, 42px); 
+            margin-bottom: clamp(15px, 2vw, 35px); 
+            line-height: 1.4; font-weight: 800; 
+        }
+        .text-p { 
+            color: var(--text-muted); 
+            font-size: clamp(9px, 1.3vw, 17px); 
+            max-width: 500px; 
+        }
+
+        /* --- 스토리 섹션 --- */
+        .story-container { 
+            display: grid; 
+            gap: clamp(15px, 5vw, 80px); 
+            align-items: center; 
+        }
+        .story-img-wrapper { position: relative; }
+        .story-img-wrapper::after {
+            content: ""; position: absolute; 
+            top: clamp(8px, 1.5vw, 20px); right: calc(clamp(8px, 1.5vw, 20px) * -1); 
+            bottom: calc(clamp(8px, 1.5vw, 20px) * -1); left: clamp(8px, 1.5vw, 20px);
+            border: 1px solid var(--gold); z-index: -1; opacity: 0.3;
+        }
+        .story-img { 
+            width: 100%; 
+            height: clamp(150px, 30vw, 500px); 
+            object-fit: cover; border-radius: 2px; 
+        }
+
+        /* --- 3072 시그니처 전용 스타일 --- */
+        .signature-section {
+            background-color: var(--bg-gray);
+            max-width: 100%;
+            border-top: 1px solid var(--border-rgba);
+            border-bottom: 1px solid var(--border-rgba);
+        }
+        .signature-content {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: clamp(15px, 5vw, 80px); align-items: center;
+        }
+        .square-img-wrapper {
+            position: relative; width: 100%; 
+            aspect-ratio: 1 / 1;
+        }
+        .square-img-wrapper::after {
+            content: ""; position: absolute; 
+            top: clamp(8px, 1.5vw, 20px); right: calc(clamp(8px, 1.5vw, 20px) * -1); 
+            bottom: calc(clamp(8px, 1.5vw, 20px) * -1); left: clamp(8px, 1.5vw, 20px);
+            border: 1px solid var(--gold); z-index: -1; opacity: 0.3;
+        }
+        .square-img {
+            width: 100%; height: 100%; 
+            object-fit: cover; border-radius: 2px;
+        }
+
+        .number-block {
+            display: flex; align-items: flex-start; gap: clamp(10px, 2vw, 20px);
+        }
+        .number-block span {
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(35px, 5.5vw, 65px); 
+            color: var(--gold); 
+            line-height: 0.8; 
+            min-width: clamp(40px, 6vw, 75px);
+        }
+        .number-block-text p:first-child {
+            font-size: clamp(10px, 1.4vw, 16px); color: #fff; font-weight: 700; margin-bottom: clamp(2px, 0.5vw, 5px);
+        }
+        .number-block-text p:last-child {
+            font-size: clamp(8px, 1vw, 13px); color: var(--text-muted); line-height: 1.5;
+        }
+
+        /* --- 지점 카드 --- */
+        .locations-section { background-color: var(--bg-surface); max-width: 100%; }
+        .location-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: clamp(5px, 1.5vw, 25px); 
+            margin-top: clamp(30px, 5vw, 60px); 
+        }
+        .card {
+            position: relative; border-radius: 2px; overflow: hidden;
+            aspect-ratio: 3/4.2; cursor: pointer;
+        }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: 1.2s cubic-bezier(0.2, 1, 0.3, 1); filter: grayscale(0.3) brightness(0.8); }
+        .card:hover img { transform: scale(1.1); filter: grayscale(0) brightness(1); }
+        .card-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 60%);
+            padding: clamp(10px, 2vw, 40px) clamp(8px, 1.5vw, 30px); 
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .card h3 { 
+            font-size: clamp(12px, 2vw, 26px); 
+            font-family: 'Nanum Myeongjo'; margin-bottom: clamp(2px, 0.5vw, 8px); transition: 0.3s; 
+        }
+        .card:hover h3 { color: var(--gold); }
+        .card p { font-size: clamp(7px, 1vw, 12px); color: var(--text-muted); letter-spacing: 1px; }
+        .card-tag { color: var(--gold); font-size: clamp(6px, 0.8vw, 10px); letter-spacing: 1px; margin-bottom: clamp(3px, 1vw, 10px); font-weight: 700; }
+
+        /* --- 새롭게 디자인된 푸터 (Footer) --- */
+        footer {
+            background: #050505; 
+            padding: clamp(40px, 6vw, 100px) clamp(15px, 3vw, 40px) clamp(20px, 3vw, 40px); 
+            border-top: 1px solid var(--border-rgba);
+        }
+        .footer-grid { 
+            max-width: 1200px; margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1.5fr 1fr 1fr; 
+            gap: clamp(20px, 4vw, 60px); 
+        }
+        .footer-section h4 { 
+            color: var(--gold); font-size: clamp(8px, 1vw, 11px); 
+            letter-spacing: 2px; margin-bottom: clamp(15px, 3vw, 30px); 
+        }
+        
+        /*  푸터 브랜드 영역  */
+        .footer-brand img { 
+            height: clamp(50px, 3vw, 50px); 
+            margin-bottom: clamp(10px, 2vw, 10px); 
+          /*  filter: grayscale(1) invert(1);*/
+            opacity: 0.8;
+        }
+        .footer-brand h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--gold);
+            margin-bottom: clamp(8px, 1.5vw, 15px);
+        }
+        .footer-brand p { 
+            font-size: clamp(10px, 1.1vw, 13px); 
+            color: #777; 
+            line-height: 1.8; 
+            max-width: 300px;
+        }
+        
+        /* 지점 정보 (Locations) 스타일 */
+        .footer-loc-item {
+            margin-bottom: clamp(10px, 2vw, 20px);
+        }
+        .footer-loc-item strong {
+            display: block; font-size: clamp(10px, 1.3vw, 15px); 
+            color: #fff; letter-spacing: 1px; margin-bottom: clamp(2px, 0.5vw, 5px);
+        }
+        .footer-loc-item span {
+            display: block; font-size: clamp(8px, 1.1vw, 13px); color: var(--text-muted);
+        }
+        .footer-loc-item .coming-soon {
+            color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: clamp(10px, 1.2vw, 14px); letter-spacing: 1px;
+        }
+
+        /* 푸터 내 모든 링크 스타일 초기화 */
+footer a {
+    text-decoration: none !important; /* 밑줄 강제 제거 */
+    color: inherit;                  /* 부모 요소의 글자색(흰색/회색)을 그대로 따름 */
+    transition: 0.3s;                /* 마우스 올릴 때 부드러운 효과 */
+}
+
+/* 마우스를 올렸을 때만 살짝 강조 (선택 사항) */
+footer a:hover {
+    color: var(--gold) !important;   /* 마우스 올리면 소댕 골드색으로 변경 */
+    opacity: 1;
+}
+
+/* 이미 방문한 링크가 보라색으로 변하는 현상 방지 */
+footer a:visited {
+    color: inherit;
+}
+
+
+        /* 링크(소셜/트리) 공통 스타일 */
+        .icon-link {
+            display: inline-flex; 
+            align-items: center; 
+            gap: clamp(6px, 1vw, 10px);
+            color: #fff; 
+            text-decoration: none; 
+            transition: 0.3s;
+            font-size: clamp(9px, 1.3vw, 15px); 
+            font-weight: 500;
+            padding: clamp(6px, 1vw, 10px) 0;
+        }
+        .icon-link:hover { color: var(--gold); }
+        
+        .icon-link svg.fill-icon {
+            width: clamp(16px, 2vw, 22px); 
+            height: clamp(16px, 2vw, 22px);
+            fill: currentColor;
+        }
+        .icon-link svg.stroke-icon {
+            width: clamp(16px, 2vw, 22px); 
+            height: clamp(16px, 2vw, 22px);
+            fill: none; 
+            stroke: currentColor; 
+            stroke-width: 2; 
+            stroke-linecap: round; 
+            stroke-linejoin: round;
+        }
+
+        .copyright { 
+            margin-top: clamp(30px, 6vw, 80px); 
+            text-align: center; 
+            font-size: clamp(7px, 0.9vw, 11px); 
+            color: #333; 
+            letter-spacing: 1px; 
+            border-top: 1px solid rgba(255,255,255,0.03); 
+            padding-top: clamp(15px, 3vw, 40px);
+        }
+
+        .reserve-fab {
+            position: fixed;
+            bottom: clamp(20px, 4vw, 32px);
+            right: clamp(16px, 3vw, 28px);
+            z-index: 10050;
+            background: var(--gold);
+            color: #0a0a0a !important;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: clamp(10px, 1.1vw, 12px);
+            letter-spacing: 1px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, background 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .reserve-fab:hover {
+            transform: translateY(-3px);
+            background: #fff;
+        }
+
+        .reserve-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10060;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .reserve-modal-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .reserve-modal {
+            width: min(420px, 100%);
+            background: #121212;
+            border: 1px solid var(--border-rgba);
+            padding: clamp(22px, 4vw, 28px);
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+        .reserve-modal h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(18px, 2.2vw, 22px);
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .reserve-modal > p {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .reserve-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            color: #888;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .reserve-modal-close:hover { color: var(--gold); }
+        .reserve-modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .reserve-modal-actions a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #0a0a0a;
+            background: var(--gold);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .reserve-modal-actions a:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+        .reserve-modal-actions a.secondary {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #333;
+        }
+        .reserve-modal-actions a.secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(198, 156, 109, 0.08);
+        }
+        body.reserve-modal-open { overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/소댕/index.html" class="nav-logo">
+                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
+                <span class="nav-logo-text">한국식 빈티지 바베큐</span>
+            </a>
+            <div class="nav-links">
+                <a href="/소댕/amoy/index.html">Amoy</a>
+                <a href="/소댕/telok/index.html">Telok</a>
+                <a href="/소댕/jeju/index.html">Jeju</a>
+                <a href="/소댕/events/index.html">Events</a>
+            </div>
+        </nav>
+    </header>
+
+    <button type="button" class="reserve-fab" id="reserveFab" aria-haspopup="dialog" aria-controls="reserveModal">RESERVE NOW</button>
+
+    <div class="reserve-modal-overlay" id="reserveModalOverlay" role="presentation" aria-hidden="true">
+        <div class="reserve-modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle">
+            <button type="button" class="reserve-modal-close" id="reserveModalClose" aria-label="닫기">&times;</button>
+            <h3 id="reserveModalTitle">지점 예약</h3>
+            <p>예약하실 지점을 선택해 주세요.</p>
+            <div class="reserve-modal-actions">
+                <a href="https://inline.app/booking/-O8GAFvw1JpLbR9QeOqk:inline-live-3/-OAvsS-nZvM1ZMneCOHR" target="_blank" rel="noopener noreferrer">아모이 예약하러 가기</a>
+                <a href="https://inline.app/booking/-O8GAFvw1JpLbR9QeOqk:inline-live-3/-O8GAG7rh10kc9nhZPhc" target="_blank" rel="noopener noreferrer">텔록 예약하러 가기</a>
+                <a href="https://linktr.ee/sodeng" target="_blank" rel="noopener noreferrer" class="secondary">제주 · 통합 예약·문의 (Linktree)</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-video-container">
+            <video autoplay loop muted playsinline poster="https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg">
+                <source src="/sodeng-main.mp4.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-fallback"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng" class="hero-logo">
+            <span class="hero-subtitle">한국식 빈티지 바베큐</span>
+        </div>
+    </section>
+
+    <section id="story">
+        <div class="story-container" style="grid-template-columns: 1fr 1.2fr;">
+            <div class="story-text" data-aos="fade-right">
+                <span class="label">OUR STORY</span>
+                <h2>전통 솥뚜껑 위에<br>피어오르는 숯불의 향연</h2>
+                <p class="text-p"><span style="color: #c69c6d;">"소댕"</span>
+                    은 강원도 방언으로 '가마솥 뚜껑'을 뜻합니다. 예로부터 귀한 손님이 오면 
+                    뜨거운 가마솥 뚜껑 위에 가장 맛있는 고기를 구워 내어주던 한국의 따뜻한 
+                    정(情)과 문화를 싱가포르의 중심에서 재현합니다. 싱가포르 최초로 선보이는 
+                    한국식 숯불 오리구이와 정성껏 교차 숙성한 소고기. 할머니의 부엌에서 맡았던 
+                    정겨운 숯불 내음과 묵직한 철 솥뚜껑이 만들어내는 잊을 수 없는 맛의 기억을 
+                    여러분의 테이블 위로 온전히 전해드립니다.</p>
+                <div style="margin-top: clamp(15px, 3vw, 40px); height: 1px; width: clamp(30px, 5vw, 60px); background: var(--gold);"></div>
+            </div>
+            <div class="story-img-wrapper" data-aos="fade-left">
+                <img src="https://2026sodenghomepage.vercel.app/images/hero/429856775_1370453396922850_2561848642395183716_n.jpg" class="story-img" alt="Sodeng BBQ">
+            </div>
+        </div>
+    </section>
+
+    <section id="signature-3072" class="signature-section">
+        <div class="signature-content">
+            
+            <div class="square-img-wrapper" data-aos="fade-right">
+                <img src="/소댕/3. Foods (darker) (1)/DSC09101.jpg" class="square-img" alt="3072 Woodaegalbi">
+            </div>
+
+            <div class="story-text" data-aos="fade-left">
+                <span class="label">SIGNATURE</span>
+                <h2 style="margin-bottom: clamp(10px, 1.5vw, 15px);">3072 우대갈비</h2>
+                
+                <div style="margin: clamp(15px, 3vw, 30px) 0; height: 1px; width: clamp(30px, 5vw, 60px); background: var(--gold);"></div>
+
+                <div style="display: flex; flex-direction: column; gap: clamp(15px, 2.5vw, 30px); margin-bottom: clamp(20px, 4vw, 40px);">
+                    <div class="number-block">
+                        <span>30</span>
+                        <div class="number-block-text">
+                            <p>가지 엄선된 양념 특제 소스</p>
+                            <p>수십 번의 테스트를 거쳐 완성된 소댕만의 작업 소스</p>
+                        </div>
+                    </div>
+                    
+                    <div class="number-block">
+                        <span>72</span>
+                        <div class="number-block-text">
+                            <p>시간의 프리미엄 숙성</p>
+                            <p>가장 완벽한 부드러움을 끌어내기 위한 프리미엄 갈비의 기다림</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-p" style="line-height: 1.8;">
+                    30가지 엄선된 양념으로 만든 특제 소스에 72시간 동안 깊게 배어든 맛.<br>
+                    전통 솥뚜껑 위 숯불에서 완성되는 소댕만의 독보적인 시그니처를 경험해 보세요.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="locations" class="locations-section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: clamp(30px, 6vw, 80px);" data-aos="fade-up">
+                <span class="label">LOCATIONS</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;">Our Spaces</h2>
+            </div>
+            
+            <div class="location-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100" onclick="location.href='/소댕/amoy/index.html'">
+                    <img src="https://2026sodenghomepage.vercel.app/images/gallery/interior/498121340_17955043469956970_8564192360462587219_n.jpg" alt="Amoy">
+                    <div class="card-overlay">
+                        <span class="card-tag">FLAGSHIP</span>
+                        <h3>아모이 (Amoy)</h3>
+                        <p>88 Amoy Street, Singapore</p>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up" data-aos-delay="200" onclick="location.href='/소댕/telok/index.html'">
+                    <img src="https://2026sodenghomepage.vercel.app/images/gallery/interior/419545906_1020930878996887_1069986169933298332_n.jpg" alt="Telok Ayer">
+                    <div class="card-overlay">
+                        <span class="card-tag">SIGNATURE</span>
+                        <h3>텔록 아이어 (Telok)</h3>
+                        <p>175 Telok Ayer Street</p>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up" data-aos-delay="300" onclick="location.href='/소댕/jeju/index.html'">
+                    <img src="https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg" alt="Jeju">
+                    <div class="card-overlay">
+                        <span class="card-tag">NEW HORIZON</span>
+                        <h3>제주 (Jeju)</h3>
+                        <p>Coming Soon in 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            
+            <div class="footer-section footer-brand">
+                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
+                <h3>한국식 빈티지 바비큐</h3>
+                <p>
+                소댕은 가마솥 뚜껑을 뜻하는 강원도 방언입니다. 할머니의 부엌에서 보았던 정겨운 솥뚜껑 위에 구워먹던 그 따뜻한 기억과 맛을 싱가포르의 중심에서 재현합니다.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>LOCATIONS</h4>
+                <div class="footer-loc-item" >
+                    <a href="/소댕/amoy/index.html">
+                        <strong>AMOY</strong>
+                        <span>88 Amoy St</span>
+                    </a>
+                </div>
+                <div class="footer-loc-item" href="/소댕/telok/index.html">
+                    <a href="/소댕/telok/index.html">
+                        <strong>TELOK</strong>
+                        <span>175 Telok Ayer St</span>
+                    </a>
+                </div>
+                <div class="footer-loc-item" href="/소댕/jeju/index.html">
+                    <strong>JEJU</strong>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>FOLLOW US</h4>
+                
+                <a href="https://www.instagram.com/sodeng_sg/" class="icon-link" target="_blank">
+                    <svg class="fill-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    @sodeng_sg
+                </a><br><br>
+                <h4>Menu & Reserve</h4>
+                <a href="https://linktr.ee/sodeng" class="icon-link" target="_blank" style="color: #888;">
+                    <svg class="stroke-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    Sodeng Linktree
+                </a>
+            </div>
+
+        </div>
+        
+        <div class="copyright">
+            © 2026 SODENG — STNT SINGAPORE GROUP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-in-out'
+        });
+
+        (function () {
+            var fab = document.getElementById('reserveFab');
+            var overlay = document.getElementById('reserveModalOverlay');
+            var closeBtn = document.getElementById('reserveModalClose');
+
+            function openModal() {
+                overlay.classList.add('is-open');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('reserve-modal-open');
+                closeBtn.focus();
+            }
+            function closeModal() {
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('reserve-modal-open');
+                fab.focus();
+            }
+
+            fab.addEventListener('click', function (e) {
+                e.preventDefault();
+                openModal();
+            });
+            closeBtn.addEventListener('click', closeModal);
+            overlay.addEventListener('click', function (e) {
+                if (e.target === overlay) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+            });
+        })();
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소댕 Sodeng — 한국식 빈티지 바비큐</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --gold: #c69c6d;
+            --gold-gradient: linear-gradient(135deg, #c69c6d 0%, #ecd0a9 50%, #c69c6d 100%);
+            --bg-dark: #0a0a0a;
+            --bg-surface: #121212;
+            --bg-gray: #181818;
+            --text-muted: #888888;
+            --border-rgba: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            line-height: 1.7;
+            overflow-x: hidden;
+            word-break: keep-all;
+        }
+
+        /* --- 네비게이션 --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-rgba);
+        }
+        nav {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: clamp(10px, 2vw, 20px) clamp(15px, 4vw, 40px);
+        }
+        .nav-logo img { 
+            height: clamp(50px, 3vw, 40px); 
+            opacity: 0.9; transition: 0.3s; 
+        }
+         .nav-logo{ 
+         color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+         }
+         .nav-logo-text {
+    color: #fff;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: clamp(10px, 1.5vw, 14px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    
+    /* 여기서 위치 조정 */
+    display: inline-block;
+    transform: translateY(-15px); /* 숫자를 조절하며 원하는 높이를 맞추세요 */
+    opacity: 0.8;
+}
+         .nav--text {
+            color: #fff;
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(10px, 1.5vw, 14px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap; /* 줄바꿈 방지 */
+        }   
+        .h-logo:hover img { opacity: 1; transform: scale(1.05); }
+        .nav-links a {
+            color: #fff; text-decoration: none; 
+            margin-left: clamp(10px, 2.5vw, 40px); 
+            font-size: clamp(8px, 1vw, 12px); 
+            letter-spacing: 3px; font-weight: 500;
+            transition: 0.3s; opacity: 0.6;
+        }
+        .nav-links a:hover { color: var(--gold); opacity: 1; }
+
+        /* --- 히어로 섹션 --- */
+        .hero {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+        .hero-video-container {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            z-index: -1;
+        }
+        .hero-video-container video {
+            width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4);
+        }
+        .hero-fallback {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg') center/cover;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.4) 100%),
+                        linear-gradient(to bottom, transparent 70%, var(--bg-dark) 100%);
+        }
+        .hero-content { position: relative; z-index: 10; text-align: center; }
+        .hero-logo { 
+            width: clamp(140px, 15vw, 220px); 
+            margin-bottom: clamp(15px, 2vw, 30px); 
+            filter: drop-shadow(0 0 30px rgba(198, 156, 109, 0.3)); 
+        }
+        .hero-subtitle { 
+            font-size: clamp(10px, 1.2vw, 14px); 
+            letter-spacing: 8px; color: var(--gold); 
+            display: block; font-weight: 300; margin-top: 10px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 섹션 공통 스타일 --- */
+        section { 
+            padding: clamp(60px, 8vw, 160px) clamp(10px, 2vw, 20px); 
+            max-width: 1200px; margin: 0 auto; 
+        }
+        .label { 
+            color: var(--gold); 
+            font-size: clamp(8px, 1vw, 11px); 
+            letter-spacing: 5px; margin-bottom: clamp(10px, 1.5vw, 25px); 
+            display: block; font-weight: 600; 
+        }
+        h2 { 
+            font-family: 'Nanum Myeongjo', serif; 
+            font-size: clamp(16px, 3.5vw, 42px); 
+            margin-bottom: clamp(15px, 2vw, 35px); 
+            line-height: 1.4; font-weight: 800; 
+        }
+        .text-p { 
+            color: var(--text-muted); 
+            font-size: clamp(9px, 1.3vw, 17px); 
+            max-width: 500px; 
+        }
+
+        /* --- 스토리 섹션 --- */
+        .story-container { 
+            display: grid; 
+            gap: clamp(15px, 5vw, 80px); 
+            align-items: center; 
+        }
+        .story-img-wrapper { position: relative; }
+        .story-img-wrapper::after {
+            content: ""; position: absolute; 
+            top: clamp(8px, 1.5vw, 20px); right: calc(clamp(8px, 1.5vw, 20px) * -1); 
+            bottom: calc(clamp(8px, 1.5vw, 20px) * -1); left: clamp(8px, 1.5vw, 20px);
+            border: 1px solid var(--gold); z-index: -1; opacity: 0.3;
+        }
+        .story-img { 
+            width: 100%; 
+            height: clamp(150px, 30vw, 500px); 
+            object-fit: cover; border-radius: 2px; 
+        }
+
+        /* --- 3072 시그니처 전용 스타일 --- */
+        .signature-section {
+            background-color: var(--bg-gray);
+            max-width: 100%;
+            border-top: 1px solid var(--border-rgba);
+            border-bottom: 1px solid var(--border-rgba);
+        }
+        .signature-content {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: clamp(15px, 5vw, 80px); align-items: center;
+        }
+        .square-img-wrapper {
+            position: relative; width: 100%; 
+            aspect-ratio: 1 / 1;
+        }
+        .square-img-wrapper::after {
+            content: ""; position: absolute; 
+            top: clamp(8px, 1.5vw, 20px); right: calc(clamp(8px, 1.5vw, 20px) * -1); 
+            bottom: calc(clamp(8px, 1.5vw, 20px) * -1); left: clamp(8px, 1.5vw, 20px);
+            border: 1px solid var(--gold); z-index: -1; opacity: 0.3;
+        }
+        .square-img {
+            width: 100%; height: 100%; 
+            object-fit: cover; border-radius: 2px;
+        }
+
+        .number-block {
+            display: flex; align-items: flex-start; gap: clamp(10px, 2vw, 20px);
+        }
+        .number-block span {
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(35px, 5.5vw, 65px); 
+            color: var(--gold); 
+            line-height: 0.8; 
+            min-width: clamp(40px, 6vw, 75px);
+        }
+        .number-block-text p:first-child {
+            font-size: clamp(10px, 1.4vw, 16px); color: #fff; font-weight: 700; margin-bottom: clamp(2px, 0.5vw, 5px);
+        }
+        .number-block-text p:last-child {
+            font-size: clamp(8px, 1vw, 13px); color: var(--text-muted); line-height: 1.5;
+        }
+
+        /* --- 지점 카드 --- */
+        .locations-section { background-color: var(--bg-surface); max-width: 100%; }
+        .location-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: clamp(5px, 1.5vw, 25px); 
+            margin-top: clamp(30px, 5vw, 60px); 
+        }
+        .card {
+            position: relative; border-radius: 2px; overflow: hidden;
+            aspect-ratio: 3/4.2; cursor: pointer;
+        }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: 1.2s cubic-bezier(0.2, 1, 0.3, 1); filter: grayscale(0.3) brightness(0.8); }
+        .card:hover img { transform: scale(1.1); filter: grayscale(0) brightness(1); }
+        .card-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 60%);
+            padding: clamp(10px, 2vw, 40px) clamp(8px, 1.5vw, 30px); 
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .card h3 { 
+            font-size: clamp(12px, 2vw, 26px); 
+            font-family: 'Nanum Myeongjo'; margin-bottom: clamp(2px, 0.5vw, 8px); transition: 0.3s; 
+        }
+        .card:hover h3 { color: var(--gold); }
+        .card p { font-size: clamp(7px, 1vw, 12px); color: var(--text-muted); letter-spacing: 1px; }
+        .card-tag { color: var(--gold); font-size: clamp(6px, 0.8vw, 10px); letter-spacing: 1px; margin-bottom: clamp(3px, 1vw, 10px); font-weight: 700; }
+
+        /* --- 새롭게 디자인된 푸터 (Footer) --- */
+        footer {
+            background: #050505; 
+            padding: clamp(40px, 6vw, 100px) clamp(15px, 3vw, 40px) clamp(20px, 3vw, 40px); 
+            border-top: 1px solid var(--border-rgba);
+        }
+        .footer-grid { 
+            max-width: 1200px; margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1.5fr 1fr 1fr; 
+            gap: clamp(20px, 4vw, 60px); 
+        }
+        .footer-section h4 { 
+            color: var(--gold); font-size: clamp(8px, 1vw, 11px); 
+            letter-spacing: 2px; margin-bottom: clamp(15px, 3vw, 30px); 
+        }
+        
+        /*  푸터 브랜드 영역  */
+        .footer-brand img { 
+            height: clamp(50px, 3vw, 50px); 
+            margin-bottom: clamp(10px, 2vw, 10px); 
+          /*  filter: grayscale(1) invert(1);*/
+            opacity: 0.8;
+        }
+        .footer-brand h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--gold);
+            margin-bottom: clamp(8px, 1.5vw, 15px);
+        }
+        .footer-brand p { 
+            font-size: clamp(10px, 1.1vw, 13px); 
+            color: #777; 
+            line-height: 1.8; 
+            max-width: 300px;
+        }
+        
+        /* 지점 정보 (Locations) 스타일 */
+        .footer-loc-item {
+            margin-bottom: clamp(10px, 2vw, 20px);
+        }
+        .footer-loc-item strong {
+            display: block; font-size: clamp(10px, 1.3vw, 15px); 
+            color: #fff; letter-spacing: 1px; margin-bottom: clamp(2px, 0.5vw, 5px);
+        }
+        .footer-loc-item span {
+            display: block; font-size: clamp(8px, 1.1vw, 13px); color: var(--text-muted);
+        }
+        .footer-loc-item .coming-soon {
+            color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: clamp(10px, 1.2vw, 14px); letter-spacing: 1px;
+        }
+
+        /* 푸터 내 모든 링크 스타일 초기화 */
+footer a {
+    text-decoration: none !important; /* 밑줄 강제 제거 */
+    color: inherit;                  /* 부모 요소의 글자색(흰색/회색)을 그대로 따름 */
+    transition: 0.3s;                /* 마우스 올릴 때 부드러운 효과 */
+}
+
+/* 마우스를 올렸을 때만 살짝 강조 (선택 사항) */
+footer a:hover {
+    color: var(--gold) !important;   /* 마우스 올리면 소댕 골드색으로 변경 */
+    opacity: 1;
+}
+
+/* 이미 방문한 링크가 보라색으로 변하는 현상 방지 */
+footer a:visited {
+    color: inherit;
+}
+
+
+        /* 링크(소셜/트리) 공통 스타일 */
+        .icon-link {
+            display: inline-flex; 
+            align-items: center; 
+            gap: clamp(6px, 1vw, 10px);
+            color: #fff; 
+            text-decoration: none; 
+            transition: 0.3s;
+            font-size: clamp(9px, 1.3vw, 15px); 
+            font-weight: 500;
+            padding: clamp(6px, 1vw, 10px) 0;
+        }
+        .icon-link:hover { color: var(--gold); }
+        
+        .icon-link svg.fill-icon {
+            width: clamp(16px, 2vw, 22px); 
+            height: clamp(16px, 2vw, 22px);
+            fill: currentColor;
+        }
+        .icon-link svg.stroke-icon {
+            width: clamp(16px, 2vw, 22px); 
+            height: clamp(16px, 2vw, 22px);
+            fill: none; 
+            stroke: currentColor; 
+            stroke-width: 2; 
+            stroke-linecap: round; 
+            stroke-linejoin: round;
+        }
+
+        .copyright { 
+            margin-top: clamp(30px, 6vw, 80px); 
+            text-align: center; 
+            font-size: clamp(7px, 0.9vw, 11px); 
+            color: #333; 
+            letter-spacing: 1px; 
+            border-top: 1px solid rgba(255,255,255,0.03); 
+            padding-top: clamp(15px, 3vw, 40px);
+        }
+
+        .reserve-fab {
+            position: fixed;
+            bottom: clamp(20px, 4vw, 32px);
+            right: clamp(16px, 3vw, 28px);
+            z-index: 10050;
+            background: var(--gold);
+            color: #0a0a0a !important;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: clamp(10px, 1.1vw, 12px);
+            letter-spacing: 1px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, background 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .reserve-fab:hover {
+            transform: translateY(-3px);
+            background: #fff;
+        }
+
+        .reserve-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10060;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .reserve-modal-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .reserve-modal {
+            width: min(420px, 100%);
+            background: #121212;
+            border: 1px solid var(--border-rgba);
+            padding: clamp(22px, 4vw, 28px);
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+        .reserve-modal h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(18px, 2.2vw, 22px);
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .reserve-modal > p {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .reserve-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            color: #888;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .reserve-modal-close:hover { color: var(--gold); }
+        .reserve-modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .reserve-modal-actions a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #0a0a0a;
+            background: var(--gold);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .reserve-modal-actions a:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+        .reserve-modal-actions a.secondary {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #333;
+        }
+        .reserve-modal-actions a.secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(198, 156, 109, 0.08);
+        }
+        body.reserve-modal-open { overflow: hidden; }
+
+.globe-icon-responsive {
+    /* clamp(최소크기, 가변크기, 최대크기) */
+    width: clamp(12px, 1.2vw, 15px) !important;
+    height: clamp(12px, 1.2vw, 15px) !important;
+    display: block !important;
+    color: rgba(255, 255, 255, 0.5);
+    transition: 0.3s ease;
+}
+
+/* 아이콘 선 두께도 화면이 작아지면 미세하게 조정 */
+.globe-icon-responsive circle,
+.globe-icon-responsive path {
+    stroke-width: clamp(1px, 0.1vw, 1.2px);
+}
+
+.lang-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: clamp(10px, 2vw, 25px); /* 메뉴 간격도 화면 따라 조절 */
+    cursor: pointer;
+    vertical-align: middle;
+    /* 화면이 작아질 때 아이콘 높낮이가 안 맞으면 아래 수치를 조절하세요 */
+    transform: translateY(1.5px); 
+}
+
+/* 호버 효과 */
+.lang-dropdown:hover .globe-icon-responsive {
+    color: #c69c6d !important;
+    opacity: 1;
+}
+
+/* 드롭다운 목록 (모바일 고려) */
+.lang-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: 0.3s ease;
+    padding: 5px 0;
+    min-width: clamp(45px, 5vw, 60px); /* 목록 너비도 반응형 */
+    z-index: 9999;
+}
+
+.lang-dropdown:hover .lang-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(3px);
+}
+
+.lang-list span {
+    padding: 6px 12px;
+    font-size: clamp(8px, 0.8vw, 10px); /* 글자 크기도 반응형 */
+    color: #fff;
+    opacity: 0.6;
+    text-align: center;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/소댕/index.html" class="nav-logo">
+                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
+                <span class="nav-logo-text">한국식 빈티지 바베큐</span>
+            </a>
+            <div class="nav-links">
+                <a href="/소댕/amoy/index.html">Amoy</a>
+                <a href="/소댕/telok/index.html">Telok</a>
+                <a href="/소댕/jeju/index.html">Jeju</a>
+               
+ <div class="lang-dropdown">
+    <div class="lang-current">
+        <svg class="globe-icon-responsive" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" />
+            <path d="M2 12H22" stroke="currentColor" />
+            <path d="M12 2C14.5015 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5015 19.2616 12 22C9.49852 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49852 4.73835 12 2Z" stroke="currentColor" />
+        </svg>
+    </div>
+    <div class="lang-list">
+        <span onclick="setLanguage('ko')">KR</span>
+        <span onclick="setLanguage('en')">EN</span>
+</div>
+        </nav>
+    </header>
+<button type="button" class="reserve-fab" id="reserveFab" data-key="reserve_fab" aria-haspopup="dialog" aria-controls="reserveModal">RESERVE NOW</button>
+
+<div class="reserve-modal-overlay" id="reserveModalOverlay" role="presentation" aria-hidden="true">
+    <div class="reserve-modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle">
+        <button type="button" class="reserve-modal-close" id="reserveModalClose" aria-label="닫기">&times;</button>
+        
+        <h3 id="reserveModalTitle" data-key="modal_title">Select a Branch</h3>
+        <p data-key="modal_desc">Please select your preferred outlet to proceed with the reservation</p>
+        
+        <div class="reserve-modal-actions">
+            <a href="https://inline.app/booking/-O8GAFvw1JpLbR9QeOqk:inline-live-3/-OAvsS-nZvM1ZMneCOHR" target="_blank" rel="noopener noreferrer" data-key="btn_amoy">AMOY RESERVE NOW</a>
+            <a href="https://inline.app/booking/-O8GAFvw1JpLbR9QeOqk:inline-live-3/-O8GAG7rh10kc9nhZPhc" target="_blank" rel="noopener noreferrer" data-key="btn_telok">TELOK RESERVE NOW</a>
+            <a href="" target="_blank" rel="noopener noreferrer" class="secondary" data-key="btn_jeju">JEJU COMING SOON</a>
+        </div>
+    </div>
+</div>
+
+    <section class="hero">
+        <div class="hero-video-container">
+            <video autoplay loop muted playsinline poster="https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg">
+                <source src="/sodeng-main.mp4.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-fallback"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng" class="hero-logo">
+            <span class="hero-subtitle">Vintage K-BBQ</span>
+        </div>
+    </section>
+
+    <section id="story">
+        <div class="story-container" style="grid-template-columns: 1fr 1.2fr;">
+            <div class="story-text" data-aos="fade-right">
+                <span class="label">OUR STORY</span>
+                <h2>The art of charcoal grilling, perfected on a heritage cast iron lid.</h2>
+                <p class="text-p"><span style="color: #c69c6d;">"SODENG"</span>
+                   is the Gangwon-do dialect for "Cauldron Lid." In Korea’s long-standing tradition, we welcome our most cherished guests by grilling the finest meats over a searing-hot cast iron lid—a gesture of warmth and deep affection known as "Jeong (情)."
+
+Now, we bring this heartfelt culture to the heart of Singapore.
+
+Experience Singapore’s first Authentic Korean Charcoal-Grilled Duck and our meticulously Cross-Aged Beef. From the nostalgic scent of charcoal reminiscent of a grandmother’s 
+kitchen to the unforgettable flavors seared on a heavy iron lid, we bring the soulful memories of Korea directly to your table.</p>
+                <div style="margin-top: clamp(15px, 3vw, 40px); height: 1px; width: clamp(30px, 5vw, 60px); background: var(--gold);"></div>
+            </div>
+            <div class="story-img-wrapper" data-aos="fade-left">
+                <img src="https://2026sodenghomepage.vercel.app/images/hero/429856775_1370453396922850_2561848642395183716_n.jpg" class="story-img" alt="Sodeng BBQ">
+            </div>
+        </div>
+    </section>
+
+    <section id="signature-3072" class="signature-section">
+        <div class="signature-content">
+            
+            <div class="square-img-wrapper" data-aos="fade-right">
+                <img src="/소댕/3. Foods (darker) (1)/DSC09101.jpg" class="square-img" alt="3072 Woodaegalbi">
+            </div>
+
+            <div class="story-text" data-aos="fade-left">
+                <span class="label">SIGNATURE</span>
+                <h2 style="margin-bottom: clamp(10px, 1.5vw, 15px);">3072 WOODAE GALBI</h2>
+                
+                <div style="margin: clamp(15px, 3vw, 30px) 0; height: 1px; width: clamp(30px, 5vw, 60px); background: var(--gold);"></div>
+
+                <div style="display: flex; flex-direction: column; gap: clamp(15px, 2.5vw, 30px); margin-bottom: clamp(20px, 4vw, 40px);">
+                    <div class="number-block">
+                        <span>30</span>
+                        <div class="number-block-text">
+                            <p>strictly selected ingredients for our signature sauce</p>
+                            <p>Sodeng's signature sauce, perfected through dozens of tests.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="number-block">
+                        <span>72</span>
+                        <div class="number-block-text">
+                            <p>hours of premium aging</p>
+                            <p>The wait for premium ribs to bring out the ultimate tenderness.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-p" style="line-height: 1.8;">
+                    The deep flavor of our signature sauce, crafted with 30 strictly selected ingredients and aged for 72 hours.<br>
+                   Experience Sodeng’s unrivaled signature, perfected over charcoal on a traditional cast iron lid.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="locations" class="locations-section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: clamp(30px, 6vw, 80px);" data-aos="fade-up">
+                <span class="label">LOCATIONS</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;">Our Spaces</h2>
+            </div>
+            
+            <div class="location-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100" onclick="location.href='/소댕/amoy/index.html'">
+                    <img src="https://2026sodenghomepage.vercel.app/images/gallery/interior/498121340_17955043469956970_8564192360462587219_n.jpg" alt="Amoy">
+                    <div class="card-overlay">
+                        <span class="card-tag">FLAGSHIP</span>
+                        <h3>아모이 (Amoy)</h3>
+                        <p>88 Amoy Street, Singapore</p>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up" data-aos-delay="200" onclick="location.href='/소댕/telok/index.html'">
+                    <img src="https://2026sodenghomepage.vercel.app/images/gallery/interior/419545906_1020930878996887_1069986169933298332_n.jpg" alt="Telok Ayer">
+                    <div class="card-overlay">
+                        <span class="card-tag">SIGNATURE</span>
+                        <h3>텔록 아이어 (Telok)</h3>
+                        <p>175 Telok Ayer Street</p>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up" data-aos-delay="300" onclick="location.href='/소댕/jeju/index.html'">
+                    <img src="https://2026sodenghomepage.vercel.app/images/hero/420035619_300272879244118_4704112077378926850_n.jpg" alt="Jeju">
+                    <div class="card-overlay">
+                        <span class="card-tag">NEW HORIZON</span>
+                        <h3>제주 (Jeju)</h3>
+                        <p>Coming Soon in 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            
+            <div class="footer-section footer-brand">
+                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
+                <h3>Korean Vintage BBQ</h3>
+                <p>Sodeng is the Gangwon-do dialect for "cauldron lid." We recreate the warm memories and flavors of grilling over the nostalgic iron lids found in a grandmother's kitchen, right here in the heart of Singapore.M</p>
+                </div>
+            
+            <div class="footer-section">
+                <h4>LOCATIONS</h4>
+                <div class="footer-loc-item" >
+                    <a href="/소댕/amoy/index.html">
+                        <strong>AMOY</strong>
+                        <span>88 Amoy St</span>
+                    </a>
+                </div>
+                <div class="footer-loc-item" href="/소댕/telok/index.html">
+                    <a href="/소댕/telok/index.html">
+                        <strong>TELOK</strong>
+                        <span>175 Telok Ayer St</span>
+                    </a>
+                </div>
+                <div class="footer-loc-item" href="/소댕/jeju/index.html">
+                    <strong>JEJU</strong>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>FOLLOW US</h4>
+                
+                <a href="https://www.instagram.com/sodeng_sg/" class="icon-link" target="_blank">
+                    <svg class="fill-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    @sodeng_sg
+                </a><br><br>
+                <h4>Menu & Reserve</h4>
+                <a href="https://linktr.ee/sodeng" class="icon-link" target="_blank" style="color: #888;">
+                    <svg class="stroke-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    Sodeng Linktree
+                </a>
+            </div>
+
+        </div>
+        
+        <div class="copyright">
+            © 2026 SODENG — STNT SINGAPORE GROUP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-in-out'
+        });
+
+        (function () {
+            var fab = document.getElementById('reserveFab');
+            var overlay = document.getElementById('reserveModalOverlay');
+            var closeBtn = document.getElementById('reserveModalClose');
+
+            function openModal() {
+                overlay.classList.add('is-open');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('reserve-modal-open');
+                closeBtn.focus();
+            }
+            function closeModal() {
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('reserve-modal-open');
+                fab.focus();
+            }
+
+            fab.addEventListener('click', function (e) {
+                e.preventDefault();
+                openModal();
+            });
+            closeBtn.addEventListener('click', closeModal);
+            overlay.addEventListener('click', function (e) {
+                if (e.target === overlay) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+            });
+        })();
+        const translations = {
+    ko: {
+        // ... (기존 네비게이션/본문 데이터) ...
+        reserve_fab: "RESERVE NOW",
+        modal_title: "지점 예약",
+        modal_desc: "예약하실 지점을 선택해 주세요.",
+        btn_amoy: "아모이 예약하러 가기",
+        btn_telok: "텔록 예약하러 가기",
+        btn_jeju: "제주 · 통합 예약·문의 (Linktree)"
+    },
+    en: {
+        // ... (기존 네비게이션/본문 데이터) ...
+        reserve_fab: "RESERVE NOW",
+        modal_title: "Reservations",
+        modal_desc: "Please select a location to book.",
+        btn_amoy: "Book Amoy Store",
+        btn_telok: "Book Telok Ayer Store",
+        btn_jeju: "Jeju · General Inquiries (Linktree)"
+    },
+    zh: {
+        // ... (중국어 데이터) ...
+        reserve_fab: "立即预订",
+        modal_title: "门店预订",
+        modal_desc: "请选择您要预订的门店。",
+        btn_amoy: "预订阿莫伊店",
+        btn_telok: "预订直落亚逸店",
+        btn_jeju: "济州岛 · 综合咨询 (Linktree)"
+    }
+};
+    </script>
+</body>
+</html>
