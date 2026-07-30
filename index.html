@@ -907,10 +907,7 @@ html[lang="zh-CN"] body {
         function detectLanguage() {
             var saved = localStorage.getItem('sodeng-lang');
             if (saved && translations[saved]) return saved;
-            var browser = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-            if (browser.startsWith('ko')) return 'ko';
-            if (browser.startsWith('zh')) return 'zh';
-            return 'en';
+            return null;
         }
 
         function setLanguage(lang) {
@@ -940,7 +937,10 @@ html[lang="zh-CN"] body {
             });
         }
 
-        setLanguage(detectLanguage());
+        var initialLang = detectLanguage();
+        if (initialLang) {
+            setLanguage(initialLang);
+        }
     </script>
 </body>
 </html>

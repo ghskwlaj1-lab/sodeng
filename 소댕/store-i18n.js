@@ -368,10 +368,7 @@
     function detectLanguage() {
         var saved = localStorage.getItem('sodeng-lang');
         if (saved && common[saved]) return saved;
-        var browser = (navigator.language || 'en').toLowerCase();
-        if (browser.startsWith('ko')) return 'ko';
-        if (browser.startsWith('zh')) return 'zh';
-        return 'en';
+        return null;
     }
 
     window.setLanguage = function (lang) {
@@ -398,5 +395,8 @@
         });
     };
 
-    window.setLanguage(detectLanguage());
+    var initialLang = detectLanguage();
+    if (initialLang) {
+        window.setLanguage(initialLang);
+    }
 })();
