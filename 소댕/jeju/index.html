@@ -1,199 +1,1349 @@
-﻿<!DOCTYPE html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sodeng Jeju — Coming Soon</title>
-    
+    <title>Sodeng Jeju — Jeju Black Pork, Bugis Duo</title>
+    <meta name="description" content="Sodeng Jeju — pork raised on Jeju's black earth, now at Bugis Duo Galleria, Singapore. Now open.">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
-
     <style>
         :root {
-            --gold: #c69c6d;
-            --bg-dark: #0a0a0a;
-            --bg-content: #111; /* 사진 아래 콘텐츠 영역 배경색 */
-            --border-rgba: rgba(255, 255, 255, 0.05);
+            --paper: #262422;
+            --cream: #2e2b28;
+            --card: #35312d;
+            --ink: #eae6de;
+            --muted: #b3aca0;
+            --line: rgba(234, 230, 222, 0.14);
+            --stone: #4a463f;
+            --stone-light: #e6e0d4;
+            --lava: #e2572b;
+            --lava-deep: #b23a1d;
+            --ember: #e0784a;
+            --coral: #c98a76;
+            --olive: #9aa078;
+            --emerald: #5f8a7c;
+            --deepsea: #5b7285;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Pretendard', sans-serif; 
-            background-color: var(--bg-dark); 
-            color: #fff; 
-            /* 스크롤 방지 해제: 사진 아래 콘텐츠가 있으므로 스크롤이 필요함 */
-            overflow-y: auto; 
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Pretendard', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+            word-break: keep-all;
+            overflow-x: hidden;
         }
+        a { color: inherit; }
+        ::selection { background: var(--lava); color: #fff; }
+        .serif { font-family: 'Nanum Myeongjo', 'Noto Serif JP', 'Noto Serif SC', serif; }
 
-        /* --- 상단 헤더 (유지) --- */
+        /* Header — dark basalt glass */
         header {
             position: fixed; top: 0; width: 100%; z-index: 1000;
-            background: rgba(10, 10, 10, 0.7);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border-rgba);
+            background: rgba(38, 36, 34, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
         }
         nav {
             max-width: 1400px; margin: 0 auto;
             display: flex; justify-content: space-between; align-items: center;
-            padding: clamp(10px, 2vw, 20px) clamp(15px, 4vw, 40px);
+            padding: 12px clamp(16px, 4vw, 40px);
+            gap: 12px;
         }
-        .nav-logo { 
-            display: flex; align-items: center; gap: 10px;
-            text-decoration: none; color: #fff;
-        }
-        .nav-logo img { 
-            height: clamp(30px, 3vw, 40px); 
-            opacity: 0.9; transition: 0.3s; 
-        }
-        .nav-logo-text {
-            font-family: 'Nanum Myeongjo', serif;
-            font-size: clamp(10px, 1.5vw, 14px);
-            font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.8;
-            white-space: nowrap;
-        }
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo img { height: 38px; }
+        .nav-logo-text { font-family: 'Nanum Myeongjo', 'Noto Serif JP', 'Noto Serif SC', serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; color: var(--ink); white-space: nowrap; }
+        .nav-right { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); }
         .nav-links a {
-            color: #fff; text-decoration: none; 
-            margin-left: clamp(10px, 2.5vw, 40px); 
-            font-size: clamp(8px, 1vw, 12px); 
-            letter-spacing: 3px; font-weight: 500;
-            transition: 0.3s; opacity: 0.6;
+            color: var(--ink); text-decoration: none; margin-left: clamp(12px, 2.5vw, 36px);
+            font-size: 12px; letter-spacing: 3px; font-weight: 500; opacity: 0.6; transition: 0.3s;
         }
-        .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; }
+        .nav-links a:first-child { margin-left: 0; }
+        .nav-links a:hover, .nav-links a.active { color: var(--lava); opacity: 1; }
+        .lang-switcher { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--cream); }
+        .lang-switcher button {
+            border: none; background: transparent; cursor: pointer;
+            font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted);
+            padding: 5px 9px; border-radius: 999px; transition: 0.2s; white-space: nowrap;
+        }
+        .lang-switcher button:hover { color: var(--ink); }
+        .lang-switcher button.active { background: var(--stone-light); color: #262422; }
 
-        /* --- 커밍순 메인 섹션 수정 --- */
-        .coming-soon-hero {
+        /* Hero — grey volcanic: lava meets the sea, white logo on stone grey */
+        .hero {
+            position: relative;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 140px 20px 84px; min-height: clamp(560px, 85vh, 820px);
+            max-width: none;
+            background:
+                linear-gradient(rgba(38, 36, 34, 0.55), rgba(38, 36, 34, 0.38) 45%, rgba(38, 36, 34, 0.82)),
+                url('./jeju-place/jeju.png') center 45%/cover no-repeat, var(--paper);
+        }
+        .hero-eyebrow { color: var(--ember); letter-spacing: 8px; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+        .hero-logo { width: min(320px, 68vw); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55)); }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .footer-logo { width: 150px; height: auto; display: block; margin-bottom: 18px; }
+        .hero-statement {
+            font-family: 'Nanum Myeongjo', 'Noto Serif JP', 'Noto Serif SC', serif;
+            font-size: clamp(24px, 4.2vw, 42px); font-weight: 800; line-height: 1.5;
+            color: var(--ink); max-width: 780px; margin-top: 34px; text-wrap: balance;
+            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+        }
+        .hero-sub { margin-top: 22px; color: #c9c2b4; font-size: clamp(15px, 1.7vw, 19px); max-width: 600px; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+        .hero-sub strong { color: var(--ink); }
+        .hero-badge {
+            margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
+            border: 1px solid rgba(234, 230, 222, 0.35); padding: 10px 22px; border-radius: 999px;
+            font-size: 12px; letter-spacing: 3px; color: var(--ink); font-weight: 600;
+            background: rgba(38, 36, 34, 0.45);
+        }
+        .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ember); display: inline-block; }
+        .scroll-cue { margin-top: 36px; font-size: 11px; letter-spacing: 4px; color: var(--muted); }
+
+        /* Sections */
+        section { padding: clamp(72px, 9vw, 130px) clamp(20px, 5vw, 40px); max-width: 1180px; margin: 0 auto; }
+        .label { font-size: 11px; letter-spacing: 6px; font-weight: 700; display: block; margin-bottom: 20px; }
+        .label.lava { color: var(--muted); }
+        .label.orange { color: var(--muted); }
+        .label.olive { color: var(--olive); }
+        h2 { font-family: 'Nanum Myeongjo', 'Noto Serif JP', 'Noto Serif SC', serif; font-size: clamp(28px, 4.5vw, 46px); line-height: 1.35; font-weight: 800; margin-bottom: 24px; }
+        .lead { color: var(--muted); font-size: clamp(15px, 1.7vw, 18px); max-width: 680px; }
+        .lead strong { color: var(--ink); font-weight: 600; }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* ===== Menu — Telok / Amoy style tabs, dark volcanic theme ===== */
+        .menu-section { text-align: center; }
+        .menu-section .lead { margin: 0 auto; }
+        .menu-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+        .menu-tabs { display: flex; justify-content: center; gap: 8px; margin: 44px 0 36px; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--cream); border: 1px solid var(--line); color: var(--muted);
+            padding: 11px 22px; cursor: pointer; font-size: 12px; letter-spacing: 2px; font-weight: 700;
+            border-radius: 999px; transition: 0.25s;
+        }
+        .tab-btn:hover { border-color: #6b655c; color: var(--ink); }
+        .tab-btn.active { background: var(--stone-light); border-color: var(--stone-light); color: #262422; }
+        .menu-grid { max-width: 1100px; margin: 0 auto; display: none; grid-template-columns: 1fr; gap: 16px; text-align: left; }
+        .menu-grid.active { display: grid; }
+        .sub-tabs {
+            grid-column: 1 / -1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+            margin-bottom: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--line); width: 100%;
+        }
+        .sub-tab-btn {
+            background: transparent; border: 1px solid transparent; border-radius: 999px;
+            color: var(--muted); font-size: 11px; letter-spacing: 1px; font-weight: 700;
+            cursor: pointer; padding: 7px 14px; transition: 0.2s; white-space: nowrap;
+        }
+        .sub-tab-btn:hover { color: var(--ink); }
+        .sub-tab-btn.active { color: var(--ink); border-color: rgba(234, 230, 222, 0.4); background: rgba(234, 230, 222, 0.08); }
+        .liquor-sub-content { display: none; grid-template-columns: 1fr; gap: 16px; width: 100%; }
+        .liquor-sub-content.active { display: grid; }
+        .menu-subhead {
+            font-family: 'Nanum Myeongjo', 'Noto Serif JP', 'Noto Serif SC', serif;
+            font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; text-align: left;
+            margin: 28px 0 4px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+        }
+        .menu-subhead:first-child { margin-top: 0; }
+        .menu-subhead small { font-family: 'Pretendard', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+        .menu-subnote { color: var(--muted); font-size: 14px; text-align: left; margin-bottom: 8px; }
+        .menu-item {
+            background: var(--card); display: flex; align-items: flex-start;
+            padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05); transition: 0.25s;
+        }
+        .menu-item:hover { border-color: rgba(234, 230, 222, 0.35); }
+        .menu-img-box { width: 88px; height: 88px; overflow: hidden; flex-shrink: 0; margin-right: 18px; border-radius: 10px; background: var(--cream); }
+        .menu-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .menu-text-wrap { flex: 1; min-width: 0; }
+        .menu-info { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; width: 100%; margin-bottom: 4px; }
+        .menu-name {
+            font-family: 'Nanum Myeongjo', 'Noto Serif JP', 'Noto Serif SC', serif;
+            font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.45; flex: 1 1 260px; min-width: 0;
+        }
+        .menu-name .tag { font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 700; color: #d8d2c6; border: 1px solid rgba(216, 210, 198, 0.55); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; white-space: nowrap; }
+        .menu-price { font-family: 'Nanum Myeongjo', serif; font-size: 16px; font-weight: 800; color: #ddd6c8; white-space: nowrap; margin-left: auto; }
+        .menu-price .was { font-size: 13px; color: var(--muted); font-weight: 400; text-decoration: line-through; margin-right: 8px; }
+        .menu-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+        .menu-footnote { grid-column: 1 / -1; font-size: 13px; color: var(--muted); text-align: left; padding: 6px 2px 0; }
+        .set-card { border: 1px solid rgba(234, 230, 222, 0.30); background: #3d3833; }
+        .set-card .menu-name { color: var(--ink); }
+
+        /* Reservation — Telok / Amoy style */
+        .reservation-section { text-align: center; }
+        .reserve-card { max-width: 860px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
+        .reserve-card h2 { font-size: clamp(26px, 3.4vw, 38px); margin: 14px 0 12px; }
+        .reserve-text { color: var(--muted); font-size: 15px; }
+        .reserve-card .btn-row { justify-content: center; }
+        .reserve-footer-info { margin-top: 28px; font-size: 12px; letter-spacing: 2px; color: var(--muted); }
+
+        /* Gallery — Telok / Amoy style single grid */
+        .gallery-header { text-align: center; margin-bottom: 48px; }
+        .gallery-header h2 { font-size: clamp(28px, 4vw, 44px); margin-top: 14px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 14px; background: var(--cream); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06); }
+        .gallery-item.item-large { grid-column: span 2; grid-row: span 2; }
+        .gallery-item.item-tall { grid-row: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Location — Telok / Amoy style */
+        .location-container { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+        .map-container { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; line-height: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+        .map-container iframe { width: 100%; height: 380px; border: 0; }
+        .location-details { text-align: left; }
+        .location-details h2 { font-size: clamp(26px, 3.4vw, 38px); margin: 14px 0 8px; }
+
+        .detail-box { padding: 22px 0; border-top: 1px solid var(--line); }
+        .detail-box:first-child { border-top: none; }
+        .detail-box h4 { color: var(--muted); font-size: 11px; letter-spacing: 4px; margin-bottom: 8px; }
+        .detail-box p { font-size: 15px; color: var(--muted); }
+        .detail-box strong { color: var(--ink); font-weight: 600; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+        .btn {
+            display: inline-block; text-decoration: none; padding: 15px 26px; border-radius: 999px;
+            font-size: 13px; font-weight: 700; letter-spacing: 2px;
+            background: var(--stone-light); color: #262422; transition: 0.25s;
+        }
+        .btn:hover { background: #f2ede2; transform: translateY(-2px); }
+        .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(234, 230, 222, 0.35); }
+        .btn.ghost:hover { border-color: rgba(234, 230, 222, 0.6); color: var(--ink); }
+        /* --- 화면 따라다니는 예약 버튼 (Floating) --- */
+        .floating-reserve-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background: #c69c6d;
+            color: #000 !important;
+            text-decoration: none;
             display: flex;
-            flex-direction: column;
-            width: 100%;
-            min-height: 100vh; /* 최소 높이를 화면 꽉 차게 */
-            padding-top: 80px; /* 헤더 높이만큼 여백 */
-        }
-
-        /* 1. 상단 이미지 영역 */
-        .hero-image-wrap {
-            width: 100%;
-            height: 60vh; /* 화면 높이의 60%만 차지 */
-            background: 
-                linear-gradient(to bottom, rgba(10,10,10,0.5), rgba(10,10,10,0)), /* 상단 살짝 어둡게 */
-                url('./jeju-place/jeju-main.jpeg') center/cover no-repeat;
-            /* 임시 배경색 (이미지 없을 때 대비) */
-            background-color: #222; 
-        }
-
-        /* 2. 하단 콘텐츠 영역 (사진 아래) */
-        .coming-soon-content {
-            flex: 1; /* 남은 높이 전체 차지 */
-            background-color: var(--bg-content); /* 사진과 분리된 느낌을 주는 배경색 */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: 60px 20px 100px 20px; /* 위아래 여백 */
-            border-top: 1px solid var(--border-rgba);
+            gap: 10px;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .floating-reserve-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: #f7f1e3;
+            box-shadow: 0 15px 40px rgba(198, 156, 109, 0.4);
+        }
+        @media (max-width: 600px) {
+            .floating-reserve-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 10px;
+            }
         }
 
-        .location-tag { 
-            color: var(--gold); 
-            letter-spacing: 8px; 
-            font-size: 14px; 
-            margin-bottom: clamp(10px, 2vw, 20px);
-            font-weight: 300;
-            display: block;
+        footer { background: var(--cream); border-top: 1px solid var(--line); padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 40px) 32px; }
+        .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+        .footer-grid h4 { color: var(--muted); font-size: 11px; letter-spacing: 2px; margin-bottom: 20px; }
+        .footer-grid p, .footer-grid span { font-size: 13px; color: var(--muted); line-height: 1.9; }
+        .footer-grid strong { display: block; color: var(--ink); font-size: 14px; letter-spacing: 1px; margin-bottom: 4px; }
+        .footer-grid a { text-decoration: none; color: inherit; }
+        .footer-grid a:hover { color: var(--ink); }
+        .copyright { max-width: 1180px; margin: 48px auto 0; text-align: center; font-size: 11px; color: #8a857a; letter-spacing: 1px; border-top: 1px solid var(--line); padding-top: 28px; }
+
+        @media (max-width: 820px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .location-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .sub-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+            .sub-tab-btn { width: 100%; text-align: center; }
+        }
+        @media (max-width: 520px) {
+            .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 300px; }
+            .gallery-item.item-large, .gallery-item.item-tall { grid-column: span 1; grid-row: span 1; }
+            .nav-logo-text { display: none; }
+            .nav-links a { margin-left: 10px; letter-spacing: 1px; }
+            .menu-img-box { width: 64px; height: 64px; margin-right: 12px; }
+            .menu-item { padding: 12px; }
+            .hero-badge { font-size: 11px; letter-spacing: 2px; padding: 9px 16px; white-space: nowrap; }
         }
 
-        .coming-soon-title {
-            font-family: 'Nanum Myeongjo', serif;
-            font-size: clamp(40px, 8vw, 100px); /* 크기 살짝 조정 */
-            color: #ffffff;
-            font-style: normal;
-            line-height: 1.1;
-            margin-bottom: clamp(15px, 3vw, 30px);
-            letter-spacing: -1px;
-            text-transform: uppercase;
+         .icon-link {
+            display: inline-flex; 
+            align-items: center; 
+            gap: clamp(6px, 1vw, 10px);
+            color: #fff; 
+            text-decoration: none; 
+            transition: 0.3s;
+            font-size: clamp(9px, 1.3vw, 15px); 
+            font-weight: 500;
+            padding: clamp(6px, 1vw, 10px) 0;
+        }
+        .icon-link:hover { color: var(--gold); }
+        
+        .icon-link svg.fill-icon {
+            width: clamp(16px, 2vw, 22px); 
+            height: clamp(16px, 2vw, 22px);
+            fill: currentColor;
+        }
+        .icon-link svg.stroke-icon {
+            width: clamp(16px, 2vw, 22px); 
+            height: clamp(16px, 2vw, 22px);
+            fill: none; 
+            stroke: currentColor; 
+            stroke-width: 2; 
+            stroke-linecap: round; 
+            stroke-linejoin: round;
         }
 
-        .coming-soon-subtitle {
-            font-family: 'Nanum Myeongjo', serif;
-            font-size: clamp(14px, 1.5vw, 18px);
-            color: #fff;
-            opacity: 0.8;
-            letter-spacing: 2px;
-            font-weight: 400;
-        }
-
-        .line {
-            width: 1px;
-            height: clamp(60px, 10vw, 100px);
-            background: linear-gradient(to bottom, var(--gold), transparent);
-            margin-top: clamp(30px, 5vw, 50px);
-        }
-
-        /* --- 푸터 (유지하되 위치 조정) --- */
-        .bottom-info {
-            width: 100%;
-            text-align: center;
-            font-size: 11px;
-            color: #555;
-            letter-spacing: 2px;
-            padding: 20px 0;
-            background-color: var(--bg-content);
-            border-top: 1px solid var(--border-rgba);
-        }
     </style>
 </head>
 <body>
+<a href="#booking" class="floating-reserve-btn">
+    <span class="btn-text" data-key="reserve_fab">RESERVE NOW</span>
+</a>
 
     <header>
         <nav>
-            <a href="../../index.html" class="nav-logo">
-                <img src="https://2026sodenghomepage.vercel.app/images/brand/sodeng-logo.png" alt="Sodeng">
-                <span class="nav-logo-text">한국식 빈티지 바베큐</span>
+            <a href="/소댕/jeju/index.html" class="nav-logo">
+                <img src="./jeju-place/sodeng-jeju-symbol-white.png" alt="Sodeng Jeju">
+                <span class="nav-logo-text" data-key="nav_tagline">Sodeng Jeju · Korean Vintage BBQ</span>
             </a>
-            <div class="nav-links">
-                <a href="../amoy/index.html">Amoy</a>
-                <a href="../telok/index.html">Telok</a>
-                <a href="./index.html" class="active">Bugis</a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="../amoy/index.html">Amoy</a>
+                    <a href="../telok/index.html">Telok</a>
+                    <a href="./index.html" class="active">Bugis</a>
+                </div>
+                <div class="lang-switcher" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" onclick="setLanguage('en')" class="active">EN</button>
+                    <button type="button" data-lang="ko" onclick="setLanguage('ko')">한국어</button>
+                    <button type="button" data-lang="ja" onclick="setLanguage('ja')">日本語</button>
+                    <button type="button" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+                </div>
             </div>
         </nav>
     </header>
 
-    <main class="coming-soon-hero">
-        <!-- 배경 이미지가 들어가는 영역 (화면 상단) -->
-        <div class="hero-image-wrap"></div>
+    <main>
+        <section class="hero">
+            <br>
+            <br> <br>
 
-        <!-- Coming Soon 텍스트가 들어가는 영역 (사진 아래) -->
-        <div class="coming-soon-content">
-            <span class="location-tag">SODENG JEJU</span>
-            
-            <h2 class="coming-soon-title">Coming<br>Soon</h2>
-            
-            <p class="coming-soon-subtitle">2026. THE NEW CHAPTER IN BUGIS</p>
-            
-            <div class="line"></div>
-        </div>
+            <p class="hero-eyebrow" data-key="hero_eyebrow">BUGIS — DUO GALLERIA</p>
+            <h1 class="reveal visible"><img class="hero-logo" src="./jeju-place/sodeng-jeju-logo-white.png" alt="Sodeng Jeju"><span class="sr-only">Sodeng Jeju</span></h1>
+            <p class="hero-statement" data-key="hero_statement">Where lava met the sea and became a home for life — this is Sodeng Jeju.</p>
+            <p class="hero-sub" data-key="hero_sub">Pork raised on Jeju's black earth,<br>now in <strong>Bugis Duo Galleria</strong>, Singapore.</p>
+            <p><span class="hero-badge"><i></i><span data-key="hero_badge">NOW OPEN — DUO GALLERIA 01-51/56</span></span></p>
+           
+        </section>
+
+
+
+
+        <section class="menu-section reveal" id="menu">
+            <span class="label lava" data-key="menu_label">MENU</span>
+            <h2 data-key="menu_h2">Sodeng Jeju Menu</h2>
+            <p class="lead" data-key="menu_lead">Jeju pork and Jeju dishes, grilled and served in Bugis. Prices are in SGD.</p>
+            <p class="menu-note" data-key="menu_note">All prices are subject to 10% service charge and 9% GST.</p>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="openMenu(event, 'bbq')" data-key="tab_bbq">BBQ</button>
+                <button class="tab-btn" onclick="openMenu(event, 'lunch')" data-key="tab_lunch">LUNCH</button>
+                <button class="tab-btn" onclick="openMenu(event, 'side')" data-key="tab_side">SIDE</button>
+                <button class="tab-btn" onclick="openMenu(event, 'complements')" data-key="tab_complements">COMPLEMENTS</button>
+                <button class="tab-btn" onclick="openMenu(event, 'liquor')" data-key="tab_liquor">LIQUOR</button>
+            </div>
+
+            <div id="bbq" class="menu-grid active">
+                <p class="menu-subnote" data-key="bbq_intro">Pristine Jeju heritage meats, perfected into deep umami through patience.</p>
+                <h3 class="menu-subhead"><span data-key="bbq_pork_h">Pork</span> <small data-key="bbq_note">Min. 2 servings on first order</small></h3>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31426-rawmeat.jpg" alt="Jeju Pork Belly" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq1_name">Jeju Pork Belly (140g)</span><span class="menu-price">$ 31.0</span></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31722-chef.jpg" alt="Jeju Pork Collar" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq2_name">Jeju Pork Collar (140g)</span><span class="menu-price">$ 31.0</span></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31708-chef-flame.jpg" alt="Rib Fingers" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq3_name">Rib Fingers (140g)</span><span class="menu-price">$ 29.0</span></div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq4_name">Garlic-marinated Short Ribs Platter (350g)</span><span class="menu-price">$ 59.0</span></div>
+                    </div>
+                </div>
+                <h3 class="menu-subhead" data-key="bbq_beef_h">Hanwoo (Beef)</h3>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31680-set.jpg" alt="Today's Jeju Beef Cut" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq5_name">Today's Jeju Beef Cut (240g)</span><span class="menu-price">MP</span></div>
+                        <span class="menu-desc" data-key="bbq5_desc">Chef's Daily Selection of Prime Jeju Hanwoo</span>
+                    </div>
+                </div>
+                <p class="menu-footnote" data-key="bbq5_note">* Cuts and pricing vary daily based on availability. Please enquire with our team.</p>
+                <h3 class="menu-subhead" data-key="bbq_set_h">Signature Pork Set</h3>
+                <p class="menu-subnote" data-key="bbq_set_intro">A premium tasting set featuring the finest pork belly, collar, and rib fingers.</p>
+                <div class="menu-item set-card">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31688-set.jpg" alt="Signature Pork Set for 2" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq6_name">Signature Pork Set for 2 (440g)</span><span class="menu-price"><span class="was">$97.50</span>$ 87.00</span></div>
+                        <span class="menu-desc" data-key="bbq6_desc">Jeju Pork Belly 140g + Jeju Pork Collar 180g + Rib Fingers 120g</span>
+                    </div>
+                </div>
+                <div class="menu-item set-card">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="bbq7_name">Signature Pork Set for 3 (670g)</span><span class="menu-price"><span class="was">$130</span>$ 118.00</span></div>
+                        <span class="menu-desc" data-key="bbq7_desc">Jeju Pork Belly 140g + Jeju Pork Collar 180g + Garlic-marinated Short Ribs Platter 350g</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lunch" class="menu-grid">
+                <p class="menu-subnote" data-key="lunch_note">1 menu per person</p>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31518-noodles.jpg" alt="Jeju Meat Noodle Soup" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lunch1_name">Jeju Meat Noodle Soup</span><span class="menu-price">$ 16.0</span></div>
+                        <span class="menu-desc" data-key="lunch1_desc">Traditional Jeju noodles featuring a golden ratio of savory pork bone broth and clean anchovy broth, in harmony with chewy medium noodles and tender boiled pork.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31366-stew.jpg" alt="Jeju Hangover Soup" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name"><span data-key="lunch2_name">Jeju Hangover Soup</span><span class="tag" data-key="lunch2_tag">SPICY · RECOMMENDED</span></span><span class="menu-price">$ 21.0</span></div>
+                        <span class="menu-desc" data-key="lunch2_desc">A deep and spicy Jeju-style hangover soup featuring chewy tripe, beef, beansprouts, dried cabbage, and a special seasoning sauce harmonizing in a rich meat broth.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31339-rice.jpg" alt="Abalone Porridge" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name"><span data-key="lunch3_name">Abalone Porridge (take away available)</span><span class="tag" data-key="lunch3_tag">RECOMMENDED</span></span><span class="menu-price">$ 24.0</span></div>
+                        <span class="menu-desc" data-key="lunch3_desc">A bowl like a tonic, where the rich flavor of fresh abalone innards and the nutty taste of sesame oil permeate every grain of rice with a chewy texture.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lunch4_name">Pork Kimchi Stew</span><span class="menu-price">$ 17.0</span></div>
+                        <span class="menu-desc" data-key="lunch4_desc">Rich, savory stew slow-cooked with tender Jeju pork and deeply aged kimchi.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lunch5_name">Yukhoe Bibimbap (Raw Beef Rice Bowl)</span><span class="menu-price">$ 17.0</span></div>
+                        <span class="menu-desc" data-key="lunch5_desc">Fresh seasoned beef with mixed vegetables and savory house dressing.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lunch6_name">Plain Rice / Pot Rice</span><span class="menu-price">$ 2.0 / $ 7.0</span></div>
+                    </div>
+                </div>
+                <h3 class="menu-subhead" data-key="lunch_side_h">Lunch Side</h3>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lside1_name">Boiled Pork (250g)</span><span class="menu-price">$ 35.0</span></div>
+                        <span class="menu-desc" data-key="lside1_desc">Traditional Jeju-style boiled pork, freshly sliced on a wooden board to retain its rich juices. Savory harmony of tender lean meat and delightfully chewy fat.</span>
+                    </div>
+                </div>
+                <p class="menu-footnote" data-key="lside1_note">* Limited to 10 servings daily</p>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lside2_name">Spicy Stir-Fried Pork &amp; Squid</span><span class="menu-price">$ 25.0</span></div>
+                        <span class="menu-desc" data-key="lside2_desc">Jeju-style duruchigi, featuring the perfect harmony of chewy squid, savory pork belly, and spicy-sweet gochujang sauce.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31407-fish.jpg" alt="Grilled Jeju Red Tilefish" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="lside3_name">Grilled Jeju Red Tilefish (OKDOM)</span><span class="menu-price">$ 32.0</span></div>
+                        <span class="menu-desc" data-key="lside3_desc">Wind-dried premium red tilefish grilled over heat, featuring a delightfully dense texture and intense savory flavor.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="side" class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="side1_name">Hareubang Potato Salad</span><span class="menu-price">$ 9.0</span></div>
+                        <span class="menu-desc" data-key="side1_desc">Jeju Hareubang-shaped mashed potato crusted with roasted black sesame, tossed with fresh cucumber, sweet carrot, and house special mayo dressing.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31470-skewers.jpg" alt="Abalone and Mushroom Skewers" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="side2_name">Abalone and Mushroom Skewers (4pcs)</span><span class="menu-price">$ 24.0</span></div>
+                        <span class="menu-desc" data-key="side2_desc">Grilled abalone and mushroom skewers brushed with rich butter, finished with an aromatic drizzle of truffle oil.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31407-fish.jpg" alt="Grilled Jeju Red Tilefish" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="side3_name">Grilled Jeju Red Tilefish (OKDOM)</span><span class="menu-price">$ 32.0</span></div>
+                        <span class="menu-desc" data-key="side3_desc">Wind-dried premium red tilefish grilled over heat, featuring a delightfully dense texture and intense savory flavor.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="side4_name">Spicy Stir-Fried Pork &amp; Squid</span><span class="menu-price">$ 38.0</span></div>
+                        <span class="menu-desc" data-key="side4_desc">Jeju-style duruchigi, featuring the perfect harmony of chewy squid, savory pork belly, and spicy-sweet gochujang sauce.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="complements" class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31366-stew.jpg" alt="Seafood Soybean Stew" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp1_name">Seafood Soybean Stew</span><span class="menu-price">$ 23.0</span></div>
+                        <span class="menu-desc" data-key="comp1_desc">A savory soybean paste stew infused with the refreshing and rich scent of the sea from crab, clams, and shrimp.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp2_name">Pork Kimchi Stew</span><span class="menu-price">$ 21.0</span></div>
+                        <span class="menu-desc" data-key="comp2_desc">A thick and spicy stew where well-fermented kimchi and the savory richness of thick black pork fat blend together in a rich, simmering flavor.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31518-noodles.jpg" alt="Cold Noodle Soup" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp3_name">Cold Noodle Soup</span><span class="menu-price">$ 18.0</span></div>
+                        <span class="menu-desc" data-key="comp3_desc">Refreshing cold buckwheat noodles crafted to cleanse the palate of rich flavors.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp4_name">Spicy Cold Noodles with Seasoned Pollack (Dry)</span><span class="menu-price">$ 23.0</span></div>
+                        <span class="menu-desc" data-key="comp4_desc">Spicy and sweet buckwheat noodles with seasoned pollack, the perfect pairing for grilled meats.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31339-rice.jpg" alt="Abalone Porridge" loading="lazy"></div>
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp5_name">Abalone Porridge (take away available)</span><span class="menu-price">$ 24.0</span></div>
+                        <span class="menu-desc" data-key="comp5_desc">A bowl like a tonic, where the rich flavor of fresh abalone innards and the nutty taste of sesame oil permeate every grain of rice with a chewy texture.</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp6_name">Pot Rice Cooked in Rich Abalone Liver Sauce</span><span class="menu-price">$ 11.0</span></div>
+                        <span class="menu-desc" data-key="comp6_desc">Freshly pot-cooked rice infused with rich abalone liver and mushrooms, capturing the deep ocean flavors of Jeju.</span>
+                    </div>
+                </div>
+                <p class="menu-footnote" data-key="comp6_note">* Cooking time: 10–15 minutes</p>
+                <div class="menu-item">
+                    <div class="menu-text-wrap">
+                        <div class="menu-info"><span class="menu-name" data-key="comp7_name">Plain Rice / Pot Rice</span><span class="menu-price">$ 2.0 / $ 7.0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="liquor" class="menu-grid">
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn active" onclick="openSubLiquor(event, 'highball')" data-key="sub_highball">HIGHBALL</button>
+                    <button class="sub-tab-btn" onclick="openSubLiquor(event, 'beer')" data-key="sub_beer">BEER</button>
+                    <button class="sub-tab-btn" onclick="openSubLiquor(event, 'makgeolli')" data-key="sub_makgeolli">MAKGEOLLI</button>
+                    <button class="sub-tab-btn" onclick="openSubLiquor(event, 'nonalc')" data-key="sub_nonalc">NON-ALCOHOLIC</button>
+                    <button class="sub-tab-btn" onclick="openSubLiquor(event, 'premium')" data-key="sub_premium">PREMIUM</button>
+                    <button class="sub-tab-btn" onclick="openSubLiquor(event, 'soju')" data-key="sub_soju">SOJU</button>
+                </div>
+
+                <div id="highball" class="liquor-sub-content active">
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="hb1_name">Suntory / Mega</span><span class="menu-price">$ 12.0 / $ 18.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="hb2_name">Korean Black Raspberry / Mega</span><span class="menu-price">$ 11.0 / $ 17.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="hb3_name">Add Shot</span><span class="menu-price">$ 7.0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="beer" class="liquor-sub-content">
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="be1_name">Suntory Premium Draft (Regular)</span><span class="menu-price">$ 15.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="be2_name">Suntory Premium Draft Black (Regular)</span><span class="menu-price">$ 15.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="be3_name">Terra (500ml)</span><span class="menu-price">$ 14.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="be4_name">Kelly (500ml)</span><span class="menu-price">$ 14.0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="makgeolli" class="liquor-sub-content">
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="mk1_name">Boksoondoga</span><span class="menu-price">$ 69.0</span></div>
+                            <span class="menu-desc" data-key="mk1_desc">Handcrafted premium Korean rice wine naturally carbonated through slow fermentation — delivering crisp bubbles and a refreshing balance (6.5% ABV).</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="mk2_name">Jipyeong</span><span class="menu-price">$ 23.0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="nonalc" class="liquor-sub-content">
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="na1_name">Jeju Tangerine Sunrise</span><span class="menu-price">$ 6.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="na2_name">Tonic Water (Dry, Ginger Ale)</span><span class="menu-price">$ 4.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="na3_name">Orange Juice</span><span class="menu-price">$ 4.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="na4_name">Coke / Zero</span><span class="menu-price">$ 3.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="na5_name">Sprite</span><span class="menu-price">$ 3.0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="premium" class="liquor-sub-content">
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="pr1_name">KHEE Soju 38 (750ml)</span><span class="menu-price">$ 155.0</span></div>
+                            <span class="menu-desc" data-key="pr1_desc">Distilled Korean soju with rich aroma and a bold, elegant finish.</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="pr2_name">Suntory</span><span class="menu-price">$ 128.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="pr3_name">Hwayo 25 / 41</span><span class="menu-price">$ 42.0 / $ 74.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="pr4_name">Omegi</span><span class="menu-price">$ 36.0</span></div>
+                            <span class="menu-desc" data-key="pr4_desc">Traditional Jeju millet wine with a subtly sweet taste and crisp finish (13% ABV).</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="pr5_name">Hondiju</span><span class="menu-price">$ 32.0</span></div>
+                            <span class="menu-desc" data-key="pr5_desc">Jeju citrus wine crafted from fermented native tangerines, offering a bright aroma and crisp finish (12% ABV).</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="pr6_name">Korean Black Raspberry</span><span class="menu-price">$ 30.0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="soju" class="liquor-sub-content">
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="sj1_name">Hallasan 16 / 21</span><span class="menu-price">$ 19.0 / $ 21.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="sj2_name">Chamisul / Green Grape</span><span class="menu-price">$ 18.0</span></div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-text-wrap">
+                            <div class="menu-info"><span class="menu-name" data-key="sj3_name">Jinro</span><span class="menu-price">$ 20.0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="menu-footnote"><strong data-key="corkage_h">CORKAGE</strong> — <span data-key="corkage_note">Whiskey (700ml / 1,000ml) $60.0 / $95.0 · Wine (750ml) $40.0</span></p>
+            </div>
+        </section>
+
+        <section class="reservation-section reveal" id="booking">
+            <div class="reserve-card">
+                <span class="label" data-key="reserve_label">RESERVATION &amp; ENQUIRY</span>
+                <h2 data-key="reserve_title">Reserve a table</h2>
+                <p class="reserve-text" data-key="reserve_text">Book online in real time via OpenTable.</p>
+                <div class="btn-row">
+                    <a class="btn" href="https://www.opentable.sg/r/sodeng-jeju-bugis-singapore" target="_blank" rel="noopener" data-key="btn_online">ONLINE BOOKING</a>
+                    <a class="btn ghost" href="https://www.instagram.com/sodeng_jeju/" target="_blank" rel="noopener">@SODENG_JEJU</a>
+                </div>
+                <p class="reserve-footer-info" data-key="reserve_footer">Sodeng Jeju — Bugis Duo Galleria</p>
+            </div>
+        </section>
+
+        <section class="gallery-section reveal" id="gallery">
+            <div class="gallery-header">
+                <span class="label" data-key="gallery_label">PHOTOS — A LOOK INSIDE</span>
+                <h2 data-key="gallery_h2">Sodeng Jeju on the table</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item item-large"><img src="./jeju-place/photos/photoshoot-31688-set.jpg" alt="Grill and side dishes on a table" loading="lazy"></div>
+                <div class="gallery-item item-tall"><img src="./jeju-place/photos/photoshoot-31722-chef.jpg" alt="Chef grilling meat on a copper grill" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31708-chef-flame.jpg" alt="Chef grilling meat with flames" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31680-set.jpg" alt="Grill set with side dishes" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31426-rawmeat.jpg" alt="Raw meat on a wooden board with side dishes" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31518-noodles.jpg" alt="Noodles topped with an egg" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31366-stew.jpg" alt="Red stew simmering in a pot" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31407-fish.jpg" alt="Grilled whole fish served with lemon" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31470-skewers.jpg" alt="Skewers on a plate" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31339-rice.jpg" alt="Porridge with meat and side dishes" loading="lazy"></div>
+                <div class="gallery-item item-large"><img src="./jeju-place/photos/photoshoot-31251-tableset.jpg" alt="Table setting with side dishes and a menu card" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31857-exterior.jpg" alt="Glass facade of the Sodeng Jeju restaurant entrance" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31885-hall.jpg" alt="Dining hall with tables in a row" loading="lazy"></div>
+                <div class="gallery-item"><img src="./jeju-place/photos/photoshoot-31827-interior.jpg" alt="Wood-finished restaurant interior" loading="lazy"></div>
+              
+            </div>
+        </section>
+
+        <section class="location-section reveal" id="location">
+            <div class="location-container">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps?q=SODENG%20JEJU&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Sodeng Jeju — Duo Galleria map"></iframe>
+                </div>
+                <div class="location-details">
+                    <span class="label" data-key="visit_label">VISIT US — BUGIS</span>
+                    <h2 data-key="visit_h2">How to find us</h2>
+                    <div class="detail-box">
+                        <h4 data-key="visit_addr_h">ADDRESS</h4>
+                        <p><strong>Duo Galleria 01-51/56</strong><br>7 Fraser Street, Singapore 189356</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4 data-key="visit_status_h">STATUS</h4>
+                        <p data-key="visit_status_p"><strong>Now Open</strong><br>Daily · Lunch 11:30–15:00 · Dinner 17:00–22:30<br>Tel +65 8285 2969</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4 data-key="visit_mrt_h">NEAREST MRT</h4>
+                        <p data-key="visit_mrt_p"><strong>Bugis MRT (DT14 / EW12)</strong> — Exit F<br>Directly connected to Duo Galleria</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4 data-key="private_label">PRIVATE ROOM</h4>
+                        <p data-key="private_p">There are 6 private rooms. For family gatherings, company dinners, or a quiet meal, please use a private room. The full folding doors can be opened as needed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="bottom-info">
-        © 2026 SODENG JEJU — STNT SINGAPORE GROUP.
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <img class="footer-logo" src="./jeju-place/sodeng-jeju-logo-white.png" alt="Sodeng Jeju">
+                <p data-key="footer_desc">Sodeng means a cauldron lid in the Gangwon dialect. With ingredients and pork grown on Jeju's black earth, we bring the essence of Jeju to the heart of Singapore.</p>
+            </div>
+            <div>
+                <h4 data-key="footer_loc">LOCATIONS</h4>
+                <div style="margin-bottom:16px;"><strong>AMOY</strong><span>88 Amoy St</span></div>
+                <div style="margin-bottom:16px;"><strong>TELOK</strong><span>175 Telok Ayer St</span></div>
+                <div><strong>BUGIS — JEJU</strong><span>Duo Galleria 01-51/56</span></div>
+            </div>
+            <div>
+                <h4 data-key="footer_follow">FOLLOW US</h4>
+                 <a href="https://www.instagram.com/sodeng_jeju/" class="icon-link" target="_blank">
+                    <svg class="fill-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    @sodeng_jeju
+                </a><br><br>
+            </div>
+        </div>
+        <div class="copyright">© 2026 SODENG JEJU — STNT SINGAPORE GROUP. ALL RIGHTS RESERVED.</div>
     </footer>
+
     <script>
-        (function setActiveNavLink() {
-            const currentPath = window.location.pathname.toLowerCase();
-            const navLinks = document.querySelectorAll(".nav-links a");
+        var I18N = {
+        en: {
+            page_title: "Sodeng Jeju — Jeju Black Pork, Bugis Duo",
+            nav_tagline: "Sodeng Jeju · Korean Vintage BBQ",
+            hero_eyebrow: "BUGIS — DUO GALLERIA",
+            hero_sub: "Pork raised on Jeju's black earth,<br>now in <strong>Bugis Duo Galleria</strong>, Singapore.",
+            hero_statement: "Where lava met the sea and became a home for life — this is Sodeng Jeju.",
+            hero_badge: "NOW OPEN — DUO GALLERIA 01-51/56",
+            hero_scroll: "SCROLL",
+            menu_label: "MENU",
+            menu_h2: "Sodeng Jeju Menu",
+            menu_lead: "Jeju pork and Jeju dishes, grilled and served in Bugis. Prices are in SGD.",
+            menu_note: "All prices are subject to 10% service charge and 9% GST.",
+            tab_bbq: "BBQ", tab_lunch: "LUNCH", tab_side: "SIDE", tab_complements: "COMPLEMENTS", tab_liquor: "LIQUOR",
+            bbq_intro: "Pristine Jeju heritage meats, perfected into deep umami through patience.",
+            bbq_pork_h: "Pork",
+            bbq_note: "Min. 2 servings on first order",
+            bbq1_name: "Jeju Pork Belly (140g)",
+            bbq2_name: "Jeju Pork Collar (140g)",
+            bbq3_name: "Rib Fingers (140g)",
+            bbq4_name: "Garlic-marinated Short Ribs Platter (350g)",
+            bbq_beef_h: "Hanwoo (Beef)",
+            bbq5_name: "Today's Jeju Beef Cut (240g)",
+            bbq5_desc: "Chef's Daily Selection of Prime Jeju Hanwoo",
+            bbq5_note: "* Cuts and pricing vary daily based on availability. Please enquire with our team.",
+            bbq_set_h: "Signature Pork Set",
+            bbq_set_intro: "A premium tasting set featuring the finest pork belly, collar, and rib fingers.",
+            bbq6_name: "Signature Pork Set for 2 (440g)",
+            bbq6_desc: "Jeju Pork Belly 140g + Jeju Pork Collar 180g + Rib Fingers 120g",
+            bbq7_name: "Signature Pork Set for 3 (670g)",
+            bbq7_desc: "Jeju Pork Belly 140g + Jeju Pork Collar 180g + Garlic-marinated Short Ribs Platter 350g",
+            lunch_note: "1 menu per person",
+            lunch1_name: "Jeju Meat Noodle Soup",
+            lunch1_desc: "Traditional Jeju noodles featuring a golden ratio of savory pork bone broth and clean anchovy broth, in harmony with chewy medium noodles and tender boiled pork.",
+            lunch2_name: "Jeju Hangover Soup",
+            lunch2_tag: "SPICY · RECOMMENDED",
+            lunch2_desc: "A deep and spicy Jeju-style hangover soup featuring chewy tripe, beef, beansprouts, dried cabbage, and a special seasoning sauce harmonizing in a rich meat broth.",
+            lunch3_name: "Abalone Porridge (take away available)",
+            lunch3_tag: "RECOMMENDED",
+            lunch3_desc: "A bowl like a tonic, where the rich flavor of fresh abalone innards and the nutty taste of sesame oil permeate every grain of rice with a chewy texture.",
+            lunch4_name: "Pork Kimchi Stew",
+            lunch4_desc: "Rich, savory stew slow-cooked with tender Jeju pork and deeply aged kimchi.",
+            lunch5_name: "Yukhoe Bibimbap (Raw Beef Rice Bowl)",
+            lunch5_desc: "Fresh seasoned beef with mixed vegetables and savory house dressing.",
+            lunch6_name: "Plain Rice / Pot Rice",
+            lunch_side_h: "Lunch Side",
+            lside1_name: "Boiled Pork (250g)",
+            lside1_desc: "Traditional Jeju-style boiled pork, freshly sliced on a wooden board to retain its rich juices. Savory harmony of tender lean meat and delightfully chewy fat.",
+            lside1_note: "* Limited to 10 servings daily",
+            lside2_name: "Spicy Stir-Fried Pork & Squid",
+            lside2_desc: "Jeju-style duruchigi, featuring the perfect harmony of chewy squid, savory pork belly, and spicy-sweet gochujang sauce.",
+            lside3_name: "Grilled Jeju Red Tilefish (OKDOM)",
+            lside3_desc: "Wind-dried premium red tilefish grilled over heat, featuring a delightfully dense texture and intense savory flavor.",
+            side1_name: "Hareubang Potato Salad",
+            side1_desc: "Jeju Hareubang-shaped mashed potato crusted with roasted black sesame, tossed with fresh cucumber, sweet carrot, and house special mayo dressing.",
+            side2_name: "Abalone and Mushroom Skewers (4pcs)",
+            side2_desc: "Grilled abalone and mushroom skewers brushed with rich butter, finished with an aromatic drizzle of truffle oil.",
+            side3_name: "Grilled Jeju Red Tilefish (OKDOM)",
+            side3_desc: "Wind-dried premium red tilefish grilled over heat, featuring a delightfully dense texture and intense savory flavor.",
+            side4_name: "Spicy Stir-Fried Pork & Squid",
+            side4_desc: "Jeju-style duruchigi, featuring the perfect harmony of chewy squid, savory pork belly, and spicy-sweet gochujang sauce.",
+            comp1_name: "Seafood Soybean Stew",
+            comp1_desc: "A savory soybean paste stew infused with the refreshing and rich scent of the sea from crab, clams, and shrimp.",
+            comp2_name: "Pork Kimchi Stew",
+            comp2_desc: "A thick and spicy stew where well-fermented kimchi and the savory richness of thick black pork fat blend together in a rich, simmering flavor.",
+            comp3_name: "Cold Noodle Soup",
+            comp3_desc: "Refreshing cold buckwheat noodles crafted to cleanse the palate of rich flavors.",
+            comp4_name: "Spicy Cold Noodles with Seasoned Pollack (Dry)",
+            comp4_desc: "Spicy and sweet buckwheat noodles with seasoned pollack, the perfect pairing for grilled meats.",
+            comp5_name: "Abalone Porridge (take away available)",
+            comp5_desc: "A bowl like a tonic, where the rich flavor of fresh abalone innards and the nutty taste of sesame oil permeate every grain of rice with a chewy texture.",
+            comp6_name: "Pot Rice Cooked in Rich Abalone Liver Sauce",
+            comp6_desc: "Freshly pot-cooked rice infused with rich abalone liver and mushrooms, capturing the deep ocean flavors of Jeju.",
+            comp6_note: "* Cooking time: 10–15 minutes",
+            comp7_name: "Plain Rice / Pot Rice",
+            sub_highball: "HIGHBALL", sub_beer: "BEER", sub_makgeolli: "MAKGEOLLI", sub_nonalc: "NON-ALCOHOLIC", sub_premium: "PREMIUM", sub_soju: "SOJU",
+            hb1_name: "Suntory / Mega",
+            hb2_name: "Korean Black Raspberry / Mega",
+            hb3_name: "Add Shot",
+            be1_name: "Suntory Premium Draft (Regular)",
+            be2_name: "Suntory Premium Draft Black (Regular)",
+            be3_name: "Terra (500ml)",
+            be4_name: "Kelly (500ml)",
+            mk1_name: "Boksoondoga",
+            mk1_desc: "Handcrafted premium Korean rice wine naturally carbonated through slow fermentation — delivering crisp bubbles and a refreshing balance (6.5% ABV).",
+            mk2_name: "Jipyeong",
+            na1_name: "Jeju Tangerine Sunrise",
+            na2_name: "Tonic Water (Dry, Ginger Ale)",
+            na3_name: "Orange Juice",
+            na4_name: "Coke / Zero",
+            na5_name: "Sprite",
+            pr1_name: "KHEE Soju 38 (750ml)",
+            pr1_desc: "Distilled Korean soju with rich aroma and a bold, elegant finish.",
+            pr2_name: "Suntory",
+            pr3_name: "Hwayo 25 / 41",
+            pr4_name: "Omegi",
+            pr4_desc: "Traditional Jeju millet wine with a subtly sweet taste and crisp finish (13% ABV).",
+            pr5_name: "Hondiju",
+            pr5_desc: "Jeju citrus wine crafted from fermented native tangerines, offering a bright aroma and crisp finish (12% ABV).",
+            pr6_name: "Korean Black Raspberry",
+            sj1_name: "Hallasan 16 / 21",
+            sj2_name: "Chamisul / Green Grape",
+            sj3_name: "Jinro",
+            corkage_h: "CORKAGE",
+            corkage_note: "Whiskey (700ml / 1,000ml) $60.0 / $95.0 · Wine (750ml) $40.0",
+            gallery_label: "PHOTOS — A LOOK INSIDE",
+            gallery_h2: "Sodeng Jeju on the table",
+            private_label: "PRIVATE ROOM",
+            private_p: "There are 6 private rooms. For family gatherings, company dinners, or a quiet meal, please use a private room. The full folding doors can be opened as needed.",
+            reserve_label: "RESERVATION & ENQUIRY",
+            reserve_fab: "RESERVE NOW",
+            reserve_title: "Reserve a table",
+            reserve_text: "Book online in real time via OpenTable.",
+            btn_online: "ONLINE BOOKING",
+            reserve_footer: "Sodeng Jeju — Bugis Duo Galleria",
+            visit_label: "VISIT US — BUGIS",
+            visit_h2: "How to find us",
+            visit_addr_h: "ADDRESS",
+            visit_mrt_h: "NEAREST MRT",
+            visit_mrt_p: "<strong>Bugis MRT (DT14 / EW12)</strong> — Exit F<br>Directly connected to Duo Galleria",
+            visit_status_h: "STATUS",
+            visit_status_p: "<strong>Now Open</strong><br>Daily · Lunch 11:30–15:00 · Dinner 17:00–22:30<br>Tel +65 8285 2969",
+            footer_desc: "Sodeng means a cauldron lid in the Gangwon dialect. With ingredients and pork grown on Jeju's black earth, we bring the essence of Jeju to the heart of Singapore.",
+            footer_loc: "LOCATIONS",
+            footer_follow: "FOLLOW US"
+        },
+        ko: {
+            page_title: "소댕제주 Sodeng Jeju — 제주에서 온 흑돼지, 부기스 듀오",
+            nav_tagline: "소댕제주 · 한국식 빈티지 바비큐",
+            hero_eyebrow: "BUGIS — DUO GALLERIA",
+            hero_sub: "제주의 검은 땅에서 자란 돼지고기를,<br><strong>싱가포르 부기스 듀오 갤러리아</strong>에서 만납니다.",
+            hero_statement: "용암이 바다를 만나 생명의 터전이 된 곳, 소댕 제주입니다.",
+            hero_badge: "NOW OPEN — DUO GALLERIA 01-51/56",
+            hero_scroll: "SCROLL",
+            menu_label: "MENU",
+            menu_h2: "소댕제주 메뉴",
+            menu_lead: "부기스에서 만나는 제주 돼지와 제주 음식. 가격은 싱가포르 달러(SGD) 기준입니다.",
+            menu_note: "위에 표시된 모든 가격에는 10%의 서비스 요금과 9%의 GST가 부과됩니다.",
+            tab_bbq: "고기류", tab_lunch: "점심", tab_side: "사이드", tab_complements: "식사·탕류", tab_liquor: "주류",
+            bbq_intro: "제주에서 온 귀한 원육, 기다림이 만든 감칠맛.",
+            bbq_pork_h: "돼지",
+            bbq_note: "첫 주문 2인분 이상",
+            bbq1_name: "제주삼겹살 (140g)",
+            bbq2_name: "제주목살 (140g)",
+            bbq3_name: "꼬들늑간살 (140g)",
+            bbq4_name: "마늘갈비한판 (350g)",
+            bbq_beef_h: "한우",
+            bbq5_name: "오늘의 제주한우 (240g)",
+            bbq5_desc: "셰프가 매일 엄선하는 프라임 제주 한우",
+            bbq5_note: "* 부위 및 가격은 당일 수급 상황에 따라 달라지며, 자세한 내용은 직원에게 문의해 주시기 바랍니다.",
+            bbq_set_h: "시그니처 포크 세트",
+            bbq_set_intro: "가장 좋은 삼겹살, 목살, 늑간살을 담은 프리미엄 테이스팅 세트.",
+            bbq6_name: "시그니처 포크 세트 2인 (440g)",
+            bbq6_desc: "제주삼겹살 140g + 제주목살 180g + 꼬들늑간살 120g",
+            bbq7_name: "시그니처 포크 세트 3인 (670g)",
+            bbq7_desc: "제주삼겹살 140g + 제주목살 180g + 마늘갈비한판 350g",
+            lunch_note: "1인 1메뉴 주문 필수",
+            lunch1_name: "제주고기국수",
+            lunch1_desc: "황금 비율의 진한 돼지 사골 육수와 맑은 멸치 육수, 쫄깃한 중면과 부드러운 수육이 어우러진 전통 제주 국수.",
+            lunch2_name: "제주해장국",
+            lunch2_tag: "매운맛 · 추천",
+            lunch2_desc: "소 양, 소고기, 콩나물, 우거지와 특제 양념이 진한 고기 육수에 어우러진 깊고 매콤한 제주식 해장국.",
+            lunch3_name: "전복죽 (포장 가능)",
+            lunch3_tag: "추천",
+            lunch3_desc: "신선한 전복 내장의 진한 맛과 참기름의 고소함이 한 알 한 알 밥알에 스며든, 보양식 같은 한 그릇.",
+            lunch4_name: "돼지김치찌개",
+            lunch4_desc: "부드러운 제주 돼지고기와 잘 익은 김치를 푹 끓여낸 깊고 진한 찌개.",
+            lunch5_name: "육회비빔밥",
+            lunch5_desc: "신선한 양념 소고기와 여러 채소, 특제 소스가 어우러진 비빔밥.",
+            lunch6_name: "공기밥 / 솥밥",
+            lunch_side_h: "점심 곁들임",
+            lside1_name: "돔베고기 (250g)",
+            lside1_desc: "전통 제주식 수육을 도마 위에서 바로 썰어 육즙을 살린, 담백한 살코기와 쫄깃한 지방의 조화.",
+            lside1_note: "* 매일 10인분 한정",
+            lside2_name: "제주오삼두루치기",
+            lside2_desc: "쫄깃한 오징어와 향긋한 삼겹살, 매콤달콤한 고추장 양념이 어우러진 제주식 두루치기.",
+            lside3_name: "옥돔구이",
+            lside3_desc: "자연 건조한 프리미엄 옥돔을 정성껏 구워낸, 쫄깃하고 짭조름한 맛의 구이.",
+            side1_name: "하르방 감자샐러드",
+            side1_desc: "제주 하르방 모양의 으깬 감자에 구운 검은깨를 입히고, 신선한 오이와 달콤한 당근, 특제 마요 드레싱으로 버무린 샐러드.",
+            side2_name: "전복버섯꼬치 (4개)",
+            side2_desc: "버터를 발라 구운 신선한 전복과 버섯 꼬치, 향긋한 트러플 오일을 뿌려 마무리.",
+            side3_name: "옥돔구이",
+            side3_desc: "자연 건조한 프리미엄 옥돔을 정성껏 구워낸, 쫄깃하고 짭조름한 맛의 구이.",
+            side4_name: "제주오삼두루치기",
+            side4_desc: "쫄깃한 오징어와 향긋한 삼겹살, 매콤달콤한 고추장 양념이 어우러진 제주식 두루치기.",
+            comp1_name: "해물된장찌개",
+            comp1_desc: "게, 조개, 새우의 시원하고 진한 바다 향이 스며든 구수한 된장찌개.",
+            comp2_name: "돼지김치찌개",
+            comp2_desc: "잘 익은 김치와 두툼한 흑돼지 지방의 고소함이 진하게 어우러진 매콤한 찌개.",
+            comp3_name: "동치미 물막국수",
+            comp3_desc: "기름진 맛을 개운하게 씻어주는 시원한 메밀 물막국수.",
+            comp4_name: "명태회 비빔막국수",
+            comp4_desc: "매콤달콤한 메밀 면에 양념한 명태회를 올린, 고기와 잘 어울리는 비빔막국수.",
+            comp5_name: "전복죽 (포장 가능)",
+            comp5_desc: "신선한 전복 내장의 진한 맛과 참기름의 고소함이 한 알 한 알 밥알에 스며든, 보양식 같은 한 그릇.",
+            comp6_name: "게우솥밥",
+            comp6_desc: "진한 제주 전복 내장과 향긋한 버섯이 들어간, 갓 지은 솥밥.",
+            comp6_note: "* 조리시간 10–15분",
+            comp7_name: "공기밥 / 솥밥",
+            sub_highball: "하이볼", sub_beer: "맥주", sub_makgeolli: "막걸리", sub_nonalc: "논알코올", sub_premium: "프리미엄", sub_soju: "소주",
+            hb1_name: "산토리 / 메가",
+            hb2_name: "복분자 / 메가",
+            hb3_name: "샷 추가",
+            be1_name: "산토리 생맥주 (레귤러)",
+            be2_name: "산토리 흑맥주 (레귤러)",
+            be3_name: "테라 (500ml)",
+            be4_name: "켈리 (500ml)",
+            mk1_name: "복순도가",
+            mk1_desc: "천천히 발효시켜 자연 탄산을 담은 수제 프리미엄 막걸리. 청량한 거품과 깔끔한 균형감 (알코올 6.5%).",
+            mk2_name: "지평",
+            na1_name: "제주감귤썬라이즈",
+            na2_name: "토닉워터 (드라이, 진저에일)",
+            na3_name: "오렌지주스",
+            na4_name: "코카콜라 / 제로",
+            na5_name: "스프라이트",
+            pr1_name: "키소주 38 (750ml)",
+            pr1_desc: "진한 향과 대담하면서도 우아한 여운의 증류식 한국 소주.",
+            pr2_name: "산토리",
+            pr3_name: "화요 25 / 41",
+            pr4_name: "오메기",
+            pr4_desc: "은은하게 달콤하고 깔끔한 맛의 전통 제주 차조술 (알코올 13%).",
+            pr5_name: "혼디주",
+            pr5_desc: "제주 토종 감귤을 발효시켜 만든 감귤주. 밝은 향과 깔끔한 맛 (알코올 12%).",
+            pr6_name: "복분자",
+            sj1_name: "한라산 16 / 21",
+            sj2_name: "참이슬 / 청포도",
+            sj3_name: "진로",
+            corkage_h: "콜키지",
+            corkage_note: "위스키 (700ml / 1,000ml) $60.0 / $95.0 · 와인 (750ml) $40.0",
+            gallery_label: "PHOTOS — 사진으로 보기",
+            gallery_h2: "소댕제주의 한 상",
+            private_label: "PRIVATE ROOM",
+            private_p: "프라이빗 룸 6실이 있습니다. 가족 모임이나 회식, 조용히 식사하고 싶은 자리에는 프라이빗 룸을 이용해 주세요. 필요에 따라 전면 폴딩도어로 열어 사용할 수 있습니다.",
+            reserve_label: "예약 및 문의",
+            reserve_fab: "예약하기",
+            reserve_title: "테이블 예약",
+            reserve_text: "OpenTable에서 실시간으로 예약하세요.",
+            btn_online: "온라인 예약",
+            reserve_footer: "소댕제주 — 부기스 듀오 갤러리아",
+            visit_label: "VISIT US — BUGIS",
+            visit_h2: "찾아오시는 길",
+            visit_addr_h: "ADDRESS",
+            visit_mrt_h: "NEAREST MRT",
+            visit_mrt_p: "<strong>Bugis MRT (DT14 / EW12)</strong> — Exit F<br>Duo Galleria와 바로 연결됩니다",
+            visit_status_h: "STATUS",
+            visit_status_p: "<strong>Now Open</strong> — 이미 오픈했습니다.<br>매일 · 점심 11:30–15:00 · 저녁 17:00–22:30<br>전화 +65 8285 2969",
+            footer_desc: "소댕은 가마솥 뚜껑을 뜻하는 강원도 방언입니다. 제주의 검은 땅에서 자란 식재료와 돼지고기로, 싱가포르 한복판에서 제주의 본질을 전합니다.",
+            footer_loc: "LOCATIONS",
+            footer_follow: "FOLLOW US"
+        },
+        ja: {
+            page_title: "ソデン済州 — 済州の黒豚、ブギス Duo",
+            nav_tagline: "ソデン済州 · 韓国式ヴィンテージBBQ",
+            hero_eyebrow: "BUGIS — DUO GALLERIA",
+            hero_sub: "済州の黒い大地で育った豚肉を、<br><strong>シンガポール・ブギス Duo Galleria</strong>で。",
+            hero_statement: "溶岩が海と出会い、生命のふるさととなった場所、ソデン済州です。",
+            hero_badge: "NOW OPEN — DUO GALLERIA 01-51/56",
+            hero_scroll: "スクロール",
+            menu_label: "MENU",
+            menu_h2: "ソデン済州メニュー",
+            menu_lead: "ブギスで味わう済州の豚肉と済州料理。価格はシンガポールドル（SGD）です。",
+            menu_note: "表示価格には10%のサービス料と9%のGSTが加算されます。",
+            tab_bbq: "焼肉", tab_lunch: "ランチ", tab_side: "サイド", tab_complements: "食事・スープ", tab_liquor: "お酒",
+            bbq_intro: "済州から届いた貴重な原肉、待ち時間が生んだ深い旨味。",
+            bbq_pork_h: "豚肉",
+            bbq_note: "初回注文は2人前以上",
+            bbq1_name: "済州サムギョプサル (140g)",
+            bbq2_name: "済州モクサル (140g)",
+            bbq3_name: "リブフィンガー (140g)",
+            bbq4_name: "ガーリックマリネショートリブ盛合せ (350g)",
+            bbq_beef_h: "韓牛",
+            bbq5_name: "本日の済州韓牛 (240g)",
+            bbq5_desc: "シェフが毎日厳選する極上の済州韓牛",
+            bbq5_note: "※部位や価格は当日の仕入れ状況により変わります。詳しくはスタッフにお尋ねください。",
+            bbq_set_h: "シグネチャーポークセット",
+            bbq_set_intro: "極上のサムギョプサル、モクサル、リブフィンガーを盛り合わせたプレミアムテイスティングセット。",
+            bbq6_name: "シグネチャーポークセット 2名様 (440g)",
+            bbq6_desc: "済州サムギョプサル 140g + 済州モクサル 180g + リブフィンガー 120g",
+            bbq7_name: "シグネチャーポークセット 3名様 (670g)",
+            bbq7_desc: "済州サムギョプサル 140g + 済州モクサル 180g + ガーリックマリネショートリブ盛合せ 350g",
+            lunch_note: "お一人様1品のご注文をお願いします",
+            lunch1_name: "済州コギグクス",
+            lunch1_desc: "濃厚な豚骨スープと澄んだ煮干しスープを黄金比で合わせ、もちもちの中太麺と柔らかい茹で豚を添えた伝統の済州麺。",
+            lunch2_name: "済州ヘジャングク",
+            lunch2_tag: "辛口 · おすすめ",
+            lunch2_desc: "牛のハチノス、牛肉、もやし、干し白菜と特製調味ダレを濃厚な肉スープで仕上げた、深みのある辛い済州式ヘジャングク。",
+            lunch3_name: "アワビ粥（お持ち帰り可）",
+            lunch3_tag: "おすすめ",
+            lunch3_desc: "新鮮なアワビの肝の濃厚な味わいとごま油の香ばしさが一粒一粒のお米に染み込んだ、滋養たっぷりの一杯。",
+            lunch4_name: "豚キムチチゲ",
+            lunch4_desc: "柔らかい済州豚肉と熟成キムチをじっくり煮込んだ、コクのあるチゲ。",
+            lunch5_name: "ユッケビビンバ",
+            lunch5_desc: "新鮮な味付け牛肉と彩り野菜、特製ドレッシングのビビンバ。",
+            lunch6_name: "ご飯／釜飯",
+            lunch_side_h: "ランチサイド",
+            lside1_name: "ドンベコギ (250g)",
+            lside1_desc: "伝統の済州式茹で豚を木のまな板で切り分け、肉汁を閉じ込めた一品。柔らかい赤身と心地よい歯ごたえの脂身のハーモニー。",
+            lside1_note: "※毎日10食限定",
+            lside2_name: "済州オサムドゥルチギ",
+            lside2_desc: "歯ごたえのあるイカと香ばしい豚バラ肉、甘辛いコチュジャンソースが絶妙に合わさった済州式ドゥルチギ。",
+            lside3_name: "オクトム焼き",
+            lside3_desc: "自然乾燥させた極上のオクトムを丁寧に焼き上げた、身が締まって香ばしい一品。",
+            side1_name: "ハルバンポテトサラダ",
+            side1_desc: "済州のハルバン型のマッシュポテトに香ばしい黒ごまをまぶし、新鮮なキュウリ、甘いニンジンと特製マヨドレッシングで和えたサラダ。",
+            side2_name: "アワビとキノコの串焼き (4本)",
+            side2_desc: "バターを塗って焼いた新鮮なアワビとキノコの串焼き、香り高いトリュフオイルをかけて仕上げました。",
+            side3_name: "オクトム焼き",
+            side3_desc: "自然乾燥させた極上のオクトムを丁寧に焼き上げた、身が締まって香ばしい一品。",
+            side4_name: "済州オサムドゥルチギ",
+            side4_desc: "歯ごたえのあるイカと香ばしい豚バラ肉、甘辛いコチュジャンソースが絶妙に合わさった済州式ドゥルチギ。",
+            comp1_name: "海鮮テンジャンチゲ",
+            comp1_desc: "カニ、アサリ、エビのさわやかで豊かな海の香りが溶け込んだ、味わい深いテンジャンチゲ。",
+            comp2_name: "豚キムチチゲ",
+            comp2_desc: "熟成キムチと厚みのある黒豚の脂のうま味が溶け合った、濃厚で辛いチゲ。",
+            comp3_name: "トンチミ冷やしそば",
+            comp3_desc: "脂っこさをさっぱりと洗い流す、冷たいそばの水冷麺。",
+            comp4_name: "ミョンテフェビビムそば",
+            comp4_desc: "甘辛いそばに味付けした干しスケトウダラをのせた、焼肉にぴったりのビビムそば。",
+            comp5_name: "アワビ粥（お持ち帰り可）",
+            comp5_desc: "新鮮なアワビの肝の濃厚な味わいとごま油の香ばしさが一粒一粒のお米に染み込んだ、滋養たっぷりの一杯。",
+            comp6_name: "アワビの肝釜飯",
+            comp6_desc: "濃厚なアワビの肝とキノコが入った、炊きたての釜飯。済州の海の深い味わいを閉じ込めました。",
+            comp6_note: "※調理時間 10〜15分",
+            comp7_name: "ご飯／釜飯",
+            sub_highball: "ハイボール", sub_beer: "ビール", sub_makgeolli: "マッコリ", sub_nonalc: "ノンアルコール", sub_premium: "プレミアム", sub_soju: "ソジュ",
+            hb1_name: "サントリー／メガ",
+            hb2_name: "ボクブンジャ／メガ",
+            hb3_name: "ショット追加",
+            be1_name: "サントリープレミアム生ビール (レギュラー)",
+            be2_name: "サントリープレミアム黒生ビール (レギュラー)",
+            be3_name: "テラ (500ml)",
+            be4_name: "ケリー (500ml)",
+            mk1_name: "ボクスンドガ",
+            mk1_desc: "ゆっくり発酵させた自然な炭酸の手作りプレミアムマッコリ。爽やかな泡とすっきりしたバランス (アルコール度数 6.5%)。",
+            mk2_name: "ジピョン",
+            na1_name: "済州みかんサンライズ",
+            na2_name: "トニックウォーター (ドライ、ジンジャーエール)",
+            na3_name: "オレンジジュース",
+            na4_name: "コカ・コーラ／ゼロ",
+            na5_name: "スプライト",
+            pr1_name: "キーソジュ 38 (750ml)",
+            pr1_desc: "豊かな香りと大胆でエレガントな余韻の蒸留式韓国ソジュ。",
+            pr2_name: "サントリー",
+            pr3_name: "ファヨ 25 / 41",
+            pr4_name: "オメギ",
+            pr4_desc: "ほのかな甘さとすっきりした後味の伝統的な済州のキビ酒 (アルコール度数 13%)。",
+            pr5_name: "ホンジジュ",
+            pr5_desc: "済州在来のみかんを発酵させて造った柑橘酒。明るい香りとすっきりした後味 (アルコール度数 12%)。",
+            pr6_name: "ボクブンジャ",
+            sj1_name: "ハルラサン 16 / 21",
+            sj2_name: "チャミスル／青ぶどう",
+            sj3_name: "眞露",
+            corkage_h: "持ち込み料",
+            corkage_note: "ウイスキー (700ml / 1,000ml) $60.0 / $95.0 · ワイン (750ml) $40.0",
+            gallery_label: "PHOTOS — 写真で見る",
+            gallery_h2: "ソデン済州の食卓",
+            private_label: "PRIVATE ROOM",
+            private_p: "個室が6室ございます。ご家族のお集まりや会食、静かにお食事を楽しみたいときは個室をご利用ください。必要に応じて全面の折れ戸を開けてお使いいただけます。",
+            reserve_label: "ご予約・お問い合わせ",
+            reserve_fab: "予約する",
+            reserve_title: "テーブルを予約する",
+            reserve_text: "OpenTableでリアルタイム予約できます。",
+            btn_online: "オンライン予約",
+            reserve_footer: "ソデン済州 — ブギス・デュオ・ギャレリア",
+            visit_label: "VISIT US — BUGIS",
+            visit_h2: "アクセス",
+            visit_addr_h: "ADDRESS",
+            visit_mrt_h: "NEAREST MRT",
+            visit_mrt_p: "<strong>ブギスMRT (DT14 / EW12)</strong> — F出口<br>Duo Galleriaに直結しています",
+            visit_status_h: "STATUS",
+            visit_status_p: "<strong>営業中</strong><br>毎日 · ランチ 11:30–15:00 · ディナー 17:00–22:30<br>電話 +65 8285 2969",
+            footer_desc: "ソデンとは江原道の方言で「かまど蓋」のこと。済州の黒い大地で育った食材と豚肉で、シンガポールの中心に済州の本質をお届けします。",
+            footer_loc: "LOCATIONS",
+            footer_follow: "FOLLOW US"
+        },
+        zh: {
+            page_title: "苏登济州 — 济州黑猪肉，武吉士 Duo",
+            nav_tagline: "苏登济州 · 韩式复古烤肉",
+            hero_eyebrow: "BUGIS — DUO GALLERIA",
+            hero_sub: "在济州黑土地上长大的猪肉，<br>如今来到<strong>新加坡武吉士 Duo Galleria</strong>。",
+            hero_statement: "熔岩与大海相遇、成为生命家园的地方，这就是苏登济州。",
+            hero_badge: "NOW OPEN — DUO GALLERIA 01-51/56",
+            hero_scroll: "向下滚动",
+            menu_label: "MENU",
+            menu_h2: "苏登济州菜单",
+            menu_lead: "在武吉士品尝济州猪肉与济州料理。价格以新加坡元（SGD）计。",
+            menu_note: "以上所有价格均须另加10%服务费及9%消费税（GST）。",
+            tab_bbq: "烤肉", tab_lunch: "午市", tab_side: "配菜", tab_complements: "主食与汤品", tab_liquor: "酒类",
+            bbq_intro: "源自济州的珍贵原肉，时光熟成酿出的醇厚鲜香。",
+            bbq_pork_h: "猪肉类",
+            bbq_note: "首单需点两份肉类起",
+            bbq1_name: "济州五花肉 (140g)",
+            bbq2_name: "济州梅花肉 (140g)",
+            bbq3_name: "脆嫩猪肋条 (140g)",
+            bbq4_name: "济州蒜香腌猪排拼盘 (350g)",
+            bbq_beef_h: "韩牛",
+            bbq5_name: "今日精选济州韩牛 (240g)",
+            bbq5_desc: "主厨每日严选顶级济州韩牛部位",
+            bbq5_note: "* 每日供应部位及价格视当天食材情况而定，详情请咨询店员。",
+            bbq_set_h: "招牌黑猪肉套餐",
+            bbq_set_intro: "严选上等五花肉、梅花肉与猪肋条的高端品鉴套餐。",
+            bbq6_name: "招牌黑猪肉双人套餐 (440g)",
+            bbq6_desc: "济州五花肉 140g + 济州梅花肉 180g + 脆嫩猪肋条 120g",
+            bbq7_name: "招牌黑猪肉三人套餐 (670g)",
+            bbq7_desc: "济州五花肉 140g + 济州梅花肉 180g + 济州蒜香腌猪排拼盘 350g",
+            lunch_note: "每人须点一份主食",
+            lunch1_name: "济州猪肉汤面",
+            lunch1_desc: "以黄金比例熬制的醇厚猪骨汤与清鲜凤尾鱼高汤完美融合，搭配劲道的中粗面条与软嫩白切肉片。",
+            lunch2_name: "济州解酒汤",
+            lunch2_tag: "香辣 · 推荐",
+            lunch2_desc: "浓郁香辣的济州风味解酒汤，将Q弹牛肚、鲜嫩牛肉、豆芽与白菜干融入醇厚肉汤中，佐以秘制酱料熬煮而成。",
+            lunch3_name: "济州鲍鱼粥（支持外带）",
+            lunch3_tag: "推荐",
+            lunch3_desc: "宛如进补佳品的一碗鲜粥，新鲜鲍鱼内脏的醇厚鲜香与香油的坚果香气渗入每一粒米饭，口感绵密且鲍鱼肉质弹牙。",
+            lunch4_name: "猪肉泡菜锅",
+            lunch4_desc: "选用鲜嫩济州猪肉与充分发酵的陈年泡菜慢火熬煮，汤汁浓郁醇厚、酸辣开胃。",
+            lunch5_name: "韩式生牛肉拌饭",
+            lunch5_desc: "新鲜现拌生牛肉搭配多款爽口时蔬，淋上秘制风味酱汁，口感鲜甜丰富。",
+            lunch6_name: "白米饭 / 现煮石锅饭",
+            lunch_side_h: "午市特色配菜",
+            lside1_name: "济州案板白切肉 (250g)",
+            lside1_desc: "传统济州风味白切肉，在木案板上现切锁住浓郁肉汁，肥而不腻、瘦而不柴，口感鲜嫩弹牙。",
+            lside1_note: "* 每日限量10份",
+            lside2_name: "猪肉辣炒鱿鱼",
+            lside2_desc: "济州风味铁板辣炒，将Q弹鲜鱿鱼与香嫩猪五花肉完美融合，佐以甜辣浓郁的韩式辣酱大火炒制而成。",
+            lside3_name: "烤济州方头鱼（玉鲷）",
+            lside3_desc: "精选自然风干的顶级济州方头鱼（玉鲷）精心烤制，肉质紧实细腻，咸香浓郁。",
+            side1_name: "石头爷爷黑芝麻土豆泥沙拉",
+            side1_desc: "济州石头爷爷造型的绵密土豆泥，外层裹满香浓烤黑芝麻，搭配爽脆鲜黄瓜、清甜胡萝卜与特调蛋黄酱汁拌制而成。",
+            side2_name: "黄油松露鲍鱼蘑菇串 (4串)",
+            side2_desc: "刷上醇香黄油烤制的鲜嫩鲍鱼与蘑菇串，出炉后淋上浓郁芳香的松露油点缀提味。",
+            side3_name: "烤济州方头鱼（玉鲷）",
+            side3_desc: "精选自然风干的顶级济州方头鱼（玉鲷）精心烤制，肉质紧实细腻，咸香浓郁。",
+            side4_name: "猪肉辣炒鱿鱼",
+            side4_desc: "济州风味铁板辣炒，将Q弹鲜鱿鱼与香嫩猪五花肉完美融合，佐以甜辣浓郁的韩式辣酱大火炒制而成。",
+            comp1_name: "海鲜大酱汤",
+            comp1_desc: "醇厚鲜美的大酱汤，融入螃蟹、蛤蜊与鲜虾的浓郁海洋鲜香。",
+            comp2_name: "猪肉泡菜锅",
+            comp2_desc: "浓郁香辣的韩式泡菜锅，充分发酵的陈年泡菜与丰腴肥厚的猪肉脂肪完美融合，慢火熬出深厚滋味。",
+            comp3_name: "萝卜水冷荞麦面",
+            comp3_desc: "清爽冰凉的荞麦水冷面，汤汁酸甜解腻，最适合在享用烤肉后清爽味蕾。",
+            comp4_name: "辣拌明太鱼干荞麦面",
+            comp4_desc: "酸甜微辣的荞麦拌面，搭配秘制调味明太鱼干，是与烤肉搭配的绝佳拍档。",
+            comp5_name: "济州鲍鱼粥（支持外带）",
+            comp5_desc: "宛如进补佳品的一碗鲜粥，新鲜鲍鱼内脏的醇厚鲜香与香油的坚果香气渗入每一粒米饭，口感绵密且鲍鱼肉质弹牙。",
+            comp6_name: "济州鲍鱼内脏酱石锅饭",
+            comp6_desc: "现点现煮的石锅米饭，融入浓郁醇厚的济州鲍鱼内脏与鲜美蘑菇，尽显济州深海鲜香。",
+            comp6_note: "* 现点现煮，烹煮时间约10–15分钟",
+            comp7_name: "白米饭 / 现煮石锅饭",
+            sub_highball: "Highball", sub_beer: "啤酒", sub_makgeolli: "马格利", sub_nonalc: "无酒精", sub_premium: "高端酒", sub_soju: "烧酒",
+            hb1_name: "三得利 Highball／大杯",
+            hb2_name: "黑树莓 Highball／大杯",
+            hb3_name: "加 Shot",
+            be1_name: "三得利生啤 (常规杯)",
+            be2_name: "三得利黑啤 (常规杯)",
+            be3_name: "泰拉 (500ml)",
+            be4_name: "凯利 (500ml)",
+            mk1_name: "福顺都家",
+            mk1_desc: "手工精酿的优质韩国米酒，经缓慢发酵产生天然碳酸，气泡清爽、口感平衡 (酒精度 6.5%)。",
+            mk2_name: "地平",
+            na1_name: "济州柑橘日出",
+            na2_name: "汤力水 (干姜水、姜汁汽水)",
+            na3_name: "橙汁",
+            na4_name: "可乐／零度可乐",
+            na5_name: "雪碧",
+            pr1_name: "KHEE 烧酒 38 (750ml)",
+            pr1_desc: "香气浓郁、余味大胆而优雅的蒸馏韩国烧酒。",
+            pr2_name: "三得利",
+            pr3_name: "火尧 25 / 41",
+            pr4_name: "五梅酒",
+            pr4_desc: "传统济州小米酒，口感微甜清爽 (酒精度 13%)。",
+            pr5_name: "柑橘酒",
+            pr5_desc: "以济州本地柑橘发酵酿制的柑橘酒，香气明亮、口感清爽 (酒精度 12%)。",
+            pr6_name: "黑树莓酒",
+            sj1_name: "汉拿山 16 / 21",
+            sj2_name: "真露／青葡萄",
+            sj3_name: "真露",
+            corkage_h: "开瓶费",
+            corkage_note: "威士忌 (700ml / 1,000ml) $60.0 / $95.0 · 葡萄酒 (750ml) $40.0",
+            gallery_label: "PHOTOS — 照片一览",
+            gallery_h2: "苏登济州的餐桌",
+            private_label: "PRIVATE ROOM",
+            private_p: "共有6间包间。家庭聚会、公司聚餐或想安静用餐时，请使用包间。需要时可打开整面折叠门使用。",
+            reserve_label: "预订与咨询",
+            reserve_fab: "立即预订",
+            reserve_title: "预订餐桌",
+            reserve_text: "通过 OpenTable 实时预订。",
+            btn_online: "在线预订",
+            reserve_footer: "SODENG JEJU — 武吉士 Duo Galleria",
+            visit_label: "VISIT US — BUGIS",
+            visit_h2: "如何找到我们",
+            visit_addr_h: "ADDRESS",
+            visit_mrt_h: "NEAREST MRT",
+            visit_mrt_p: "<strong>武吉士地铁站 (DT14 / EW12)</strong> — F出口<br>与Duo Galleria直接相连",
+            visit_status_h: "STATUS",
+            visit_status_p: "<strong>现已开业</strong><br>每天 · 午餐 11:30–15:00 · 晚餐 17:00–22:30<br>电话 +65 8285 2969",
+            footer_desc: "“苏登”是江原道方言中“锅盖”的意思。用在济州黑土地上生长的食材与猪肉，在新加坡市中心传递济州的本质。",
+            footer_loc: "LOCATIONS",
+            footer_follow: "FOLLOW US"
+        }
+        };
 
-            navLinks.forEach((link) => {
-                const href = (link.getAttribute("href") || "").toLowerCase();
-                if (!href) return;
-
-                if (currentPath.includes("/amoy/") && href.includes("/amoy/")) link.classList.add("active");
-                if (currentPath.includes("/telok/") && href.includes("/telok/")) link.classList.add("active");
-                if (currentPath.includes("/jeju/") && href.includes("/jeju/")) link.classList.add("active");
+        function setLanguage(lang) {
+            if (!I18N[lang]) lang = 'en';
+            var dict = I18N[lang];
+            document.querySelectorAll('[data-key]').forEach(function (el) {
+                var k = el.getAttribute('data-key');
+                var v = dict[k] !== undefined ? dict[k] : I18N.en[k];
+                if (v !== undefined) el.innerHTML = v;
             });
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+            if (dict.page_title) document.title = dict.page_title;
+            document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+            });
+            try { localStorage.setItem('sodeng-jeju-lang', lang); } catch (e) {}
+        }
+
+        function openMenu(evt, menuName) {
+            var i, menuGrid, tabBtn;
+            menuGrid = document.getElementsByClassName("menu-grid");
+            for (i = 0; i < menuGrid.length; i++) { menuGrid[i].style.display = "none"; menuGrid[i].classList.remove("active"); }
+            tabBtn = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabBtn.length; i++) { tabBtn[i].classList.remove("active"); }
+            document.getElementById(menuName).style.display = "grid";
+            document.getElementById(menuName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function openSubLiquor(evt, subName) {
+            var i, subContent, subBtn;
+            subContent = document.getElementsByClassName("liquor-sub-content");
+            for (i = 0; i < subContent.length; i++) { subContent[i].style.display = "none"; subContent[i].classList.remove("active"); }
+            subBtn = document.getElementsByClassName("sub-tab-btn");
+            for (i = 0; i < subBtn.length; i++) { subBtn[i].classList.remove("active"); }
+            document.getElementById(subName).style.display = "grid";
+            document.getElementById(subName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('sodeng-jeju-lang'); } catch (e) {}
+            setLanguage(saved || 'en');
+            var els = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('visible'); }); return; }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            els.forEach(function (el) { io.observe(el); });
         })();
     </script>
-
 </body>
 </html>
