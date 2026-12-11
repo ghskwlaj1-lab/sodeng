@@ -62,14 +62,33 @@
         }
         .nav-links a:first-child { margin-left: 0; }
         .nav-links a:hover, .nav-links a.active { color: var(--lava); opacity: 1; }
-        .lang-switcher { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--cream); }
-        .lang-switcher button {
-            border: none; background: transparent; cursor: pointer;
-            font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted);
-            padding: 5px 9px; border-radius: 999px; transition: 0.2s; white-space: nowrap;
-        }
-        .lang-switcher button:hover { color: var(--ink); }
-        .lang-switcher button.active { background: var(--stone-light); color: #262422; }
+    .lang-dropdown {
+    position: relative; display: inline-flex; align-items: center;
+    margin-left: clamp(10px, 2vw, 25px); cursor: pointer;
+    vertical-align: middle;
+}
+.globe-icon-responsive {
+    width: 18px; height: 18px; display: block;
+    color: var(--muted); transition: 0.3s ease;
+}
+.globe-icon-responsive circle,
+.globe-icon-responsive path { stroke-width: 1.2px; }
+.lang-dropdown:hover .globe-icon-responsive,
+.lang-dropdown.open .globe-icon-responsive { color: var(--lava); }
+.lang-list {
+    position: absolute; top: 100%; right: 0; background: var(--card);
+    border: 1px solid var(--line); display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden; transform: translateY(5px); transition: 0.3s ease;
+    padding: 5px 0; min-width: 60px; z-index: 9999;
+}
+.lang-dropdown:hover .lang-list,
+.lang-dropdown.open .lang-list { opacity: 1; visibility: visible; transform: translateY(3px); }
+.lang-list span {
+    padding: 6px 12px; font-size: 11px; font-weight: 700; color: var(--ink); opacity: 0.6;
+    text-align: center; transition: 0.2s; white-space: nowrap; cursor: pointer;
+}
+.lang-list span:hover, .lang-list span.active { color: var(--lava); opacity: 1; }
+
 
         /* Hero — grey volcanic: lava meets the sea, white logo on stone grey */
         .hero {
@@ -317,13 +336,21 @@
                     <a href="../telok/index.html">Telok</a>
                     <a href="./index.html" class="active">Bugis</a>
                 </div>
-                <div class="lang-switcher" role="group" aria-label="Language">
-                    <button type="button" data-lang="en" onclick="setLanguage('en')" class="active">EN</button>
-                    <button type="button" data-lang="ko" onclick="setLanguage('ko')">한국어</button>
-                    <button type="button" data-lang="ja" onclick="setLanguage('ja')">日本語</button>
-                    <button type="button" data-lang="zh" onclick="setLanguage('zh')">中文</button>
-                </div>
-            </div>
+             <div class="lang-dropdown">
+    <div class="lang-current" onclick="document.querySelector('.lang-dropdown').classList.toggle('open')">
+        <svg class="globe-icon-responsive" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" />
+            <path d="M2 12H22" stroke="currentColor" />
+            <path d="M12 2C14.5015 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5015 19.2616 12 22C9.49852 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49852 4.73835 12 2Z" stroke="currentColor" />
+        </svg>
+    </div>
+    <div class="lang-list">
+        <span data-lang="en" onclick="setLanguage('en')">EN</span>
+        <span data-lang="ko" onclick="setLanguage('ko')">KO</span>
+        <span data-lang="ja" onclick="setLanguage('ja')">JA</span>
+        <span data-lang="zh" onclick="setLanguage('zh')">ZH</span>
+    </div>
+</div>
         </nav>
     </header>
 
