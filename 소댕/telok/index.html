@@ -9,7 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
 
     <style>
-        
+        /* 모바일 네비 축소: 구도 유지, 로고·글씨만 작게 */
+@media (max-width: 600px) {
+    nav { padding: 8px 12px; }
+    .nav-logo { margin-left: 0; }
+    .nav-logo img { height: 28px; }
+    .nav-logo-text { font-size: 9px; letter-spacing: 0.5px; transform: translateY(-8px); }
+    .nav-links a { margin-left: 10px; font-size: 10px; letter-spacing: 1px; }
+    .nav-links a.active { font-size: 10px; }
+    .lang-dropdown { margin-left: 10px; }
+    .globe-icon-responsive { width: 13px !important; height: 13px !important; }
+}
         :root {
             --gold: #c69c6d;
             --bg-dark: #0a0a0a;

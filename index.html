@@ -10,6 +10,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 
     <style>
+        /* 모바일 네비 축소: 구도 유지, 로고·글씨만 작게 */
+@media (max-width: 600px) {
+    nav { padding: 8px 12px; }
+    .nav-logo { margin-left: 0; }
+    .nav-logo img { height: 28px; }
+    .nav-logo-text { font-size: 9px; letter-spacing: 0.5px; transform: translateY(-8px); }
+    .nav-links a { margin-left: 10px; font-size: 10px; letter-spacing: 1px; }
+    .nav-links a.active { font-size: 10px; }
+    .lang-dropdown { margin-left: 10px; }
+    .globe-icon-responsive { width: 13px !important; height: 13px !important; }
+}
         :root {
             --gold: #c69c6d;
             --gold-gradient: linear-gradient(135deg, #c69c6d 0%, #ecd0a9 50%, #c69c6d 100%);
@@ -827,7 +838,7 @@ html[lang="zh-CN"] body {
                 modal_close: "닫기",
                 btn_amoy: "아모이 예약하러 가기",
                 btn_telok: "텔록 예약하러 가기",
-                btn_jeju: "제주 · 통합 예약·문의 (Linktree)"
+                btn_jeju: "부기스 예약하러 가기"
             },
             en: {
                 page_title: "Sodeng — Vintage K-BBQ",
@@ -864,7 +875,7 @@ html[lang="zh-CN"] body {
                 modal_close: "Close",
                 btn_amoy: "AMOY RESERVE NOW",
                 btn_telok: "TELOK RESERVE NOW",
-                btn_jeju: "JEJU COMING SOON"
+                btn_jeju: "BUGIS RESERVE NOW"
             },
             zh: {
                 page_title: "Sodeng 소댕 — 韩式复古烧烤",
@@ -901,7 +912,7 @@ html[lang="zh-CN"] body {
                 modal_close: "关闭",
                 btn_amoy: "预订阿莫伊店",
                 btn_telok: "预订直落亚逸店",
-                btn_jeju: "济州岛 · 综合咨询 (Linktree)"
+                btn_jeju: "预订武吉士店"
             }
         };
 
