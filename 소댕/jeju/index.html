@@ -316,7 +316,15 @@
             stroke-linecap: round; 
             stroke-linejoin: round;
         }
-
+@media (max-width: 520px) {
+    nav { padding: 8px 10px; gap: 6px; }
+    .nav-logo img { height: 26px; }
+    .nav-logo-text { display: none; }
+    .nav-right { gap: 8px; }
+    .nav-links a { margin-left: 7px; font-size: 10px; letter-spacing: 0.5px; }
+    .lang-switcher { padding: 2px; gap: 2px; }
+    .lang-switcher button { font-size: 10px; padding: 4px 6px; }
+}
     </style>
 </head>
 <body>
@@ -390,13 +398,13 @@
                 <p class="menu-subnote" data-key="bbq_intro">Pristine Jeju heritage meats, perfected into deep umami through patience.</p>
                 <h3 class="menu-subhead"><span data-key="bbq_pork_h">Pork</span> <small data-key="bbq_note">Min. 2 servings on first order</small></h3>
                 <div class="menu-item">
-                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31426-rawmeat.jpg" alt="Jeju Pork Belly" loading="lazy"></div>
+                    <div class="menu-img-box"><img src="./jeju-place/photos/bel.jpg" alt="Jeju Pork Belly" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="bbq1_name">Jeju Pork Belly (140g)</span><span class="menu-price">$ 31.0</span></div>
                     </div>
                 </div>
                 <div class="menu-item">
-                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31722-chef.jpg" alt="Jeju Pork Collar" loading="lazy"></div>
+                    <div class="menu-img-box"><img src="./jeju-place/photos/co.jpg" alt="Jeju Pork Collar" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="bbq2_name">Jeju Pork Collar (140g)</span><span class="menu-price">$ 31.0</span></div>
                     </div>
@@ -408,13 +416,14 @@
                     </div>
                 </div>
                 <div class="menu-item">
+                    <div class="menu-img-box"><img src="./jeju-place/photos/ma.jpg" alt="Garlic-marinated Short Ribs" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="bbq4_name">Garlic-marinated Short Ribs Platter (350g)</span><span class="menu-price">$ 59.0</span></div>
                     </div>
                 </div>
                 <h3 class="menu-subhead" data-key="bbq_beef_h">Hanwoo (Beef)</h3>
                 <div class="menu-item">
-                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31680-set.jpg" alt="Today's Jeju Beef Cut" loading="lazy"></div>
+                    <div class="menu-img-box"><img src="./jeju-place/photos/han.png" alt="Today's Jeju Beef Cut" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="bbq5_name">Today's Jeju Beef Cut (240g)</span><span class="menu-price">MP</span></div>
                         <span class="menu-desc" data-key="bbq5_desc">Chef's Daily Selection of Prime Jeju Hanwoo</span>
@@ -424,7 +433,7 @@
                 <h3 class="menu-subhead" data-key="bbq_set_h">Signature Pork Set</h3>
                 <p class="menu-subnote" data-key="bbq_set_intro">A premium tasting set featuring the finest pork belly, collar, and rib fingers.</p>
                 <div class="menu-item set-card">
-                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31688-set.jpg" alt="Signature Pork Set for 2" loading="lazy"></div>
+                    <div class="menu-img-box"><img src="./jeju-place/photos/porkset.png" alt="Signature Pork Set for 2" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="bbq6_name">Signature Pork Set for 2 (440g)</span><span class="menu-price"><span class="was">$97.50</span>$ 87.00</span></div>
                         <span class="menu-desc" data-key="bbq6_desc">Jeju Pork Belly 140g + Jeju Pork Collar 180g + Rib Fingers 120g</span>
@@ -469,15 +478,15 @@
                     </div>
                 </div>
                 <div class="menu-item">
+                                          <div class="menu-img-box"><img src="./jeju-place/photos/y.webp" alt="Yukhoe Bibimbap" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="lunch5_name">Yukhoe Bibimbap (Raw Beef Rice Bowl)</span><span class="menu-price">$ 17.0</span></div>
                         <span class="menu-desc" data-key="lunch5_desc">Fresh seasoned beef with mixed vegetables and savory house dressing.</span>
                     </div>
                 </div>
                 <div class="menu-item">
-                    <div class="menu-img-box"><img src="./jeju-place/photos/ri.jpg" alt="Plain Rice" loading="lazy"></div>
                     <div class="menu-text-wrap">
-                        <div class="menu-info"><span class="menu-name" data-key="lunch6_name">Plain Rice / Pot Rice</span><span class="menu-price">$ 2.0 / $ 7.0</span></div>
+                        <div class="menu-info"><span class="menu-name" data-key="lunch6_name">Pot Rice</span><span class="menu-price">$ 2.0 / $ 7.0</span></div>
                     </div>
                 </div>
                 <h3 class="menu-subhead" data-key="lunch_side_h">Lunch Side</h3>
@@ -507,6 +516,7 @@
 
             <div id="side" class="menu-grid">
                 <div class="menu-item">
+                     <div class="menu-img-box"><img src="./jeju-place/photos/sa.jpg" alt="Hareubang Potato Salad" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="side1_name">Hareubang Potato Salad</span><span class="menu-price">$ 9.0</span></div>
                         <span class="menu-desc" data-key="side1_desc">Jeju Hareubang-shaped mashed potato crusted with roasted black sesame, tossed with fresh cucumber, sweet carrot, and house special mayo dressing.</span>
@@ -537,7 +547,7 @@
 
             <div id="complements" class="menu-grid">
                 <div class="menu-item">
-                    <div class="menu-img-box"><img src="./jeju-place/photos/photoshoot-31366-stew.jpg" alt="Seafood Soybean Stew" loading="lazy"></div>
+                    <div class="menu-img-box"><img src="./jeju-place/photos/so.webp" alt="Seafood Soybean Stew" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="comp1_name">Seafood Soybean Stew</span><span class="menu-price">$ 23.0</span></div>
                         <span class="menu-desc" data-key="comp1_desc">A savory soybean paste stew infused with the refreshing and rich scent of the sea from crab, clams, and shrimp.</span>
@@ -571,19 +581,15 @@
                         <span class="menu-desc" data-key="comp5_desc">A bowl like a tonic, where the rich flavor of fresh abalone innards and the nutty taste of sesame oil permeate every grain of rice with a chewy texture.</span>
                     </div>
                 </div>
+
                 <div class="menu-item">
+                     <div class="menu-img-box"><img src="./jeju-place/photos/ri.jpg" alt="Cold Noodle Soup" loading="lazy"></div>
                     <div class="menu-text-wrap">
                         <div class="menu-info"><span class="menu-name" data-key="comp6_name">Pot Rice Cooked in Rich Abalone Liver Sauce</span><span class="menu-price">$ 11.0</span></div>
                         <span class="menu-desc" data-key="comp6_desc">Freshly pot-cooked rice infused with rich abalone liver and mushrooms, capturing the deep ocean flavors of Jeju.</span>
                     </div>
                 </div>
                 <p class="menu-footnote" data-key="comp6_note">* Cooking time: 10–15 minutes</p>
-                <div class="menu-item">
-                     <div class="menu-img-box"><img src="./jeju-place/photos/ri.jpg" alt="Cold Noodle Soup" loading="lazy"></div>
-                    <div class="menu-text-wrap">
-                        <div class="menu-info"><span class="menu-name" data-key="comp7_name">Plain Rice / Pot Rice</span><span class="menu-price">$ 2.0 / $ 7.0</span></div>
-                    </div>
-                </div>
             </div>
 
             <div id="liquor" class="menu-grid">
