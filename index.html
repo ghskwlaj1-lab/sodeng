@@ -11,15 +11,17 @@
 
     <style>
         /* 모바일 네비 축소: 구도 유지, 로고·글씨만 작게 */
+
+/* 모바일 네비: 로고만, 문구 숨김 */
 @media (max-width: 600px) {
-    nav { padding: 8px 12px; flex-wrap: nowrap; }
-    .nav-logo { margin-left: 0; display: flex; align-items: center; flex-shrink: 0; }
-    .nav-logo img { height: 28px; }
-    .nav-logo-text { display: none; }
-    .nav-links { display: flex; align-items: center; flex-shrink: 0; }
-    .nav-links a { margin-left: 10px; font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
-    .nav-links a.active { font-size: 10px; }
-    .lang-dropdown { margin-left: 10px; flex-shrink: 0; }
+    nav { padding: 8px 10px !important; flex-wrap: nowrap !important; }
+    .nav-logo { margin-left: 0 !important; display: flex !important; align-items: center !important; flex-shrink: 0 !important; }
+    .nav-logo img { height: 26px !important; width: auto !important; }
+    .nav-logo-text { display: none !important; }
+    .nav-links { display: flex !important; align-items: center !important; flex-shrink: 0 !important; }
+    .nav-links a { margin-left: 9px !important; font-size: 10px !important; letter-spacing: 0.5px !important; white-space: nowrap !important; }
+    .nav-links a.active { font-size: 10px !important; }
+    .lang-dropdown { margin-left: 9px !important; flex-shrink: 0 !important; }
     .globe-icon-responsive { width: 13px !important; height: 13px !important; }
 }
         :root {
@@ -688,7 +690,7 @@ html[lang="zh-CN"] body {
                         <p>175 Telok Ayer Street</p>
                     </div>
                 </div>
-                
+
                 <div class="card" data-aos="fade-up" data-aos-delay="100" onclick="location.href='소댕/amoy/index.html'">
                     <img src="소댕/amoy/amoy-place/main.jpeg" alt="Amoy">
                     <div class="card-overlay">
