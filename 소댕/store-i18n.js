@@ -66,6 +66,7 @@
             cat_red: 'RED',
             price_inquiry: 'Price Inquiry',
             min_order_note: '* Minimum order of 2 servings required.',
+            lunch_desc: '1인 1메뉴 주문 필수 &middot; 점심시간에 저녁 그릴링 메뉴는 예약에 한해서 이용 가능',
             reserve_label: 'RESERVATION & ENQUIRY',
             btn_online: 'ONLINE BOOKING',
             btn_whatsapp: 'WHATSAPP US',
@@ -126,8 +127,9 @@
             m18_desc: '프라임 등급의 쇠갈비를 한국 전통 맵싹한 빨간양념으로 부드럽게 조린 쇠갈비찜',
             m19_name: '돼지 바싹 불고기 한판',
             m19_desc: '바삭하게 불향을 입힌 삼겹살 구이',
-            m20_name: '애호박 온국시',
-            m20_desc:'개운하고 깊은 멸치 육수에 한국산 애호박의 은은한 단맛을 더한 따뜻한 애호박국시 한 그릇 ',
+            egg: '트러플 계란찜',
+            on: '애호박 온국시',
+            on_desc: '개운하고 깊은 멸치 육수에 한국산 애호박의 은은한 단맛을 더한 따뜻한 애호박국시 한 그릇.',
             sub_soju: '소주',
             sub_beer: '맥주',
             sub_highball: '하이볼',
@@ -142,6 +144,8 @@
             l_cass: '카스(생)',
             l_terra: '테라',
             l_kelly: '켈리',
+            l_cocktail: '콜키지 — 위스키(700ml/1,000ml) $50/$80 &middot; 와인(750ml) $30',
+            l_happy_hour: '해피아워 — 맥주 1+1 (Happy Hour Beer 1+1)',
             l_earlgrey: '얼그레이/메가 얼그레이',
             l_suntory: '산토리/메가 산토리',
             l_bokbunja_hb: '복분자/메가 복분자',
@@ -153,6 +157,7 @@
             d_orangejuice: '오렌지 주스',
             d_cocacola: '코카콜라',
             d_sprite: '스프라이트'
+           
         },
         en: {
             nav_tagline: 'Vintage K-BBQ',
@@ -181,6 +186,7 @@
             price_inquiry: 'Price Inquiry',
             min_order_note: '* Minimum order of 2 servings required ',
             reserve_label: 'RESERVATION & ENQUIRY',
+            lunch_desc: '1 menu per person &middot; Evening BBQ menu available by reservation only during lunch hours',
             btn_online: 'ONLINE BOOKING',
             btn_whatsapp: 'WHATSAPP US',
             gallery_label: 'VISUAL FEAST',
@@ -242,6 +248,9 @@
             m19_desc: 'Smoky charcoal-grilled pork ribs served on a sizzling hot stone plate with a perfect sweet and savory glaze ',
             m20_name: 'Aehobak On-guksi',
             m20_desc: 'A warm bowl of korean zucchini noodles featuring a clean, deep anchovy broth enhanced by the subtle sweetness of korean zucchini',
+            egg: 'Truffle Steamed Egg',
+            on: 'Aehobak On-guksi',
+            on_desc: 'A warm bowl of Korean zucchini noodles featuring a clean, deep anchovy broth enhanced by the subtle sweetness of Korean zucchini',
             sub_soju: 'SOJU',
             sub_beer: 'BEER',
             sub_highball: 'HIGHBALL',
@@ -256,6 +265,8 @@
             l_cass: 'Cass (Tap)',
             l_terra: 'Terra',
             l_kelly: 'Kelly',
+            l_cocktail: 'corkage — Whisky(700ml/1,000ml) $50/$80 &middot; wine(750ml) $30',
+            l_happy_hour: 'Happy Hour Beer 1+1',
             l_earlgrey: 'Earl Grey / Mega Earl Grey',
             l_suntory: 'Suntory / Mega Suntory',
             l_bokbunja_hb: 'Bokbunja / Mega Bokbunja',
@@ -292,6 +303,7 @@
             cat_pork: '猪肉',
             cat_red: '红酒',
             price_inquiry: '价格咨询',
+            lunch_desc: '每位顾客需点一份菜品 &middot; 午餐时段仅接受预订晚餐烤肉菜单',
             min_order_note: '* 最少点 2 份。',
             reserve_label: '预约与咨询',
             btn_online: '在线预订',
@@ -355,6 +367,9 @@
             m19_desc: '炭烤猪排骨盛于热石盘，甜咸 glaze 完美呈现。',
             m20_name: '韩式西葫芦汤面',
             m20_desc: '以清爽醇厚的鳀鱼高汤为汤底，融入韩国产西葫芦的淡淡清甜，成就一碗温暖鲜美的西葫芦汤面。',
+            egg: '松露蒸蛋',
+            on: '韩式西葫芦汤面',
+            on_desc: '以清爽醇厚的鳀鱼高汤为汤底，融入韩国产西葫芦的淡淡清甜，成就一碗温暖鲜美的西葫芦汤面。',
             sub_soju: '烧酒',
             sub_beer: '啤酒',
             sub_highball: '高球',
@@ -369,6 +384,8 @@
             l_cass: '卡斯-Cass（生啤）',
             l_terra: '特拉-Terra',
             l_kelly: '凯利-Kelly',
+            l_cocktail: '开瓶费 — 威士忌(700ml/1,000ml) $50/$80 &middot; 葡萄酒(750ml) $30',
+            l_happy_hour: '欢乐时光啤酒 1+1',
             l_earlgrey: '伯爵茶/超级伯爵茶-Eargrey/Mega Eargrey',
             l_suntory: '三得利/超级三得利-Suntory/Mega Suntory',
             l_bokbunja_hb: '覆盆子/超级覆盆子-Suntory/Mega Bokbunja',
@@ -380,6 +397,7 @@
             d_orangejuice: '橙汁-Orangejuice',
             d_cocacola: '可口可乐-Cocacola',
             d_sprite: '雪碧-Sprite'
+            
         }
     };
 
